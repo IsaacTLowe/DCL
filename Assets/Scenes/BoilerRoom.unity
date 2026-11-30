@@ -10863,7 +10863,7 @@ MonoBehaviour:
   coverOffVolume: 1
   coverOffMessage: The cover's off. Click the opening to crawl in.
   opening: {fileID: 1973664781}
-  sceneToLoad: Vent
+  sceneToLoad: Garage
   fadeDuration: 0.8
   onCoverRemoved:
     m_PersistentCalls:
