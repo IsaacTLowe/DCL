@@ -23,6 +23,10 @@ public class LockboxKeypadController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float interactionDistance = 4f;
     [SerializeField] private string accessCode = "1357";
     [SerializeField, Min(1)] private int maximumCodeLength = 8;
+    [Tooltip("Show the typed digits instead of dots. Handy for long codes.")]
+    [SerializeField] private bool showDigits = false;
+    [Tooltip("What the display shows before anything is typed.")]
+    [SerializeField] private string emptyText = "----";
 
     [Header("Camera focus")]
     [SerializeField, Min(0.1f)] private float cameraFocusDistance = 1.05f;
@@ -390,7 +394,8 @@ public class LockboxKeypadController : MonoBehaviour
     private void RefreshCodeDisplay()
     {
         if (codeDisplay != null)
-            codeDisplay.text = enteredCode.Length == 0 ? "----" : new string('\u2022', enteredCode.Length);
+            codeDisplay.text = enteredCode.Length == 0 ? emptyText
+                : showDigits ? enteredCode : new string('\u2022', enteredCode.Length);
     }
 
     private void SetStatus(string message)
