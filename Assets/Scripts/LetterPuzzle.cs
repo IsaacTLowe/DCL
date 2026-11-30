@@ -18,7 +18,7 @@ using UnityEngine.UI;
 public class LetterPuzzle : MonoBehaviour
 {
     /// <summary>True while any letter puzzle has the camera. Other click scripts can check this.</summary>
-    public static bool IsFocused => focused != null;
+    public static bool IsFocused => focused != null || KeyPuzzle.IsFocused;   // the garage key puzzle counts too
     private static LetterPuzzle focused;
 
     [Header("Scene references")]
