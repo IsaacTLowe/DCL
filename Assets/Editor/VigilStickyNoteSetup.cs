@@ -24,13 +24,13 @@ public static class VigilStickyNoteSetup
     private static readonly Vector3 FallbackAim = new Vector3(3.70f, 1.27f, -1.45f);
     private const float HeightAboveTable = 0.42f;   // note center above the table top
     private const float FallbackWallX = 4.49f;      // inner face of the east wall, if the raycast misses
-    private const float Size = 0.08f;               // a real sticky note is 76 mm
+    private const float Size = 0.15f;               // bigger than a real 76 mm note so players notice it
     private const float Thickness = 0.0012f;
     private const float Tilt = -4f;                 // stuck on a little crooked
 
     static VigilStickyNoteSetup()
     {
-        string flag = "Vigil.StickyNote.AutoPlaced.v2." + Application.dataPath.GetHashCode();   // v2: rebuilds the upside-down v1 note
+        string flag = "Vigil.StickyNote.AutoPlaced.v3." + Application.dataPath.GetHashCode();   // v3: rebuilds the note at the larger size
         if (EditorPrefs.GetBool(flag, false))
             return;
         EditorApplication.delayCall += () =>

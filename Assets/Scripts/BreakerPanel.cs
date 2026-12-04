@@ -11,6 +11,13 @@ public class BreakerPanel : MonoBehaviour
     [SerializeField] private float offAngle = -25f;
     [SerializeField] private float flipTime = 0.15f;
     [SerializeField] private AudioClip clickSound;
+
+    [Header("Click areas")]
+    [Tooltip("Each switch gets one box collider on its pivot that wraps the whole handle plus this much " +
+             "extra on each side (meters): X = sideways, Y = up/down, Z = toward the player and back to the panel. " +
+             "It turns with the handle, so it always sits on the switch. Keep Y under ~0.02 or neighbours overlap.")]
+    [SerializeField] private Vector3 hitboxPadding = new Vector3(0.012f, 0.015f, 0.008f);
+
     public UnityEvent onPowered;
 
     private bool[] isOn;
@@ -19,6 +26,11 @@ public class BreakerPanel : MonoBehaviour
 
     private void Awake()
     {
+        // Runs before anything is inspected, so the inspect view's copy picks these colliders up too.
+        foreach (InspectPart part in switches)
+            FitHitbox(part, hitboxPadding);
+        FitHitbox(mainSwitch, hitboxPadding);
+
         isOn = new bool[switches.Length];
         for (int i = 0; i < switches.Length; i++)
         {
@@ -85,4 +97,79 @@ public class BreakerPanel : MonoBehaviour
     {
         part.localRotation = Quaternion.Euler(angle, 0f, 0f);
     }
+
+    // ------------------------------------------------------------------ click areas
+
+    /// <summary>
+    /// Replaces the thin collider on a switch's handle with one roomier box on the switch's pivot
+    /// (the InspectPart), sized to the handle's mesh plus padding. The box lives in the pivot's
+    /// frame, so it tilts with the handle and stays centred on it in both the on and off positions.
+    /// </summary>
+    private static void FitHitbox(InspectPart part, Vector3 padding)
+    {
+        if (part == null || !TryGetLocalMeshBounds(part.transform, out Bounds bounds))
+            return;
+
+        foreach (Collider old in part.GetComponentsInChildren<Collider>(true))
+            if (old.gameObject != part.gameObject)
+                old.enabled = false;
+
+        BoxCollider box = part.GetComponent<BoxCollider>();
+        if (box == null)
+            box = part.gameObject.AddComponent<BoxCollider>();
+        box.center = bounds.center;
+        box.size = bounds.size + padding * 2f;
+    }
+
+    /// <summary>Bounds of every mesh under root, in root's local space.</summary>
+    private static bool TryGetLocalMeshBounds(Transform root, out Bounds bounds)
+    {
+        bounds = default;
+        bool any = false;
+        Matrix4x4 toRoot = root.worldToLocalMatrix;
+        foreach (MeshFilter filter in root.GetComponentsInChildren<MeshFilter>(true))
+        {
+            if (filter.sharedMesh == null)
+                continue;
+            Matrix4x4 m = toRoot * filter.transform.localToWorldMatrix;
+            Bounds mb = filter.sharedMesh.bounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 corner = mb.center + Vector3.Scale(mb.extents,
+                    new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                Vector3 p = m.MultiplyPoint3x4(corner);
+                if (!any)
+                {
+                    bounds = new Bounds(p, Vector3.zero);
+                    any = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(p);
+                }
+            }
+        }
+        return any;
+    }
+
+#if UNITY_EDITOR
+    // Select the BreakerPanel to see the click areas in the Scene view.
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = new Color(0.2f, 1f, 0.4f, 0.8f);
+        DrawHitboxGizmo(mainSwitch);
+        if (switches != null)
+            foreach (InspectPart part in switches)
+                DrawHitboxGizmo(part);
+    }
+
+    private void DrawHitboxGizmo(InspectPart part)
+    {
+        if (part == null || !TryGetLocalMeshBounds(part.transform, out Bounds bounds))
+            return;
+        Gizmos.matrix = part.transform.localToWorldMatrix;
+        Gizmos.DrawWireCube(bounds.center, bounds.size + hitboxPadding * 2f);
+        Gizmos.matrix = Matrix4x4.identity;
+    }
+#endif
 }
