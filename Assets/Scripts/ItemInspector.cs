@@ -624,7 +624,7 @@ public class ItemInspector : MonoBehaviour
         // The view is a full-screen RawImage of a screen-sized RenderTexture, so screen pixels
         // map 1:1 onto the inspect camera's pixels.
         Physics.SyncTransforms();
-        Ray ray = inspectCamera.ScreenPointToRay(screenPosition);
+        Ray ray = InspectRay(screenPosition);
         RaycastHit[] hits = Physics.RaycastAll(ray, inspectCamera.farClipPlane, ~0, QueryTriggerInteraction.Collide);
 
         float nearest = float.MaxValue;
@@ -643,6 +643,21 @@ public class ItemInspector : MonoBehaviour
             && part != null && part.Interactable)
             return part;
         return null;
+    }
+
+    /// <summary>
+    /// Camera.ScreenPointToRay loses precision out at the stage (y = -5000) with this camera's tiny near
+    /// plane: its rays came out several centimeters off what was drawn, so clicks landed below small parts.
+    /// Building the direction in camera space from the field of view avoids the big world coordinates.
+    /// </summary>
+    private Ray InspectRay(Vector2 screenPosition)
+    {
+        Vector3 viewport = inspectCamera.ScreenToViewportPoint(screenPosition);
+        float tanY = Mathf.Tan(inspectCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+        float tanX = tanY * inspectCamera.aspect;
+        Vector3 local = new Vector3((viewport.x * 2f - 1f) * tanX, (viewport.y * 2f - 1f) * tanY, 1f);
+        Transform cam = inspectCamera.transform;
+        return new Ray(cam.position, cam.TransformDirection(local).normalized);
     }
 
     private void SetHoveredPart(InspectPart part)
