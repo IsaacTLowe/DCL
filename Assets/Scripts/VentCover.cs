@@ -34,6 +34,12 @@ public class VentCover : MonoBehaviour
     [Tooltip("Scene to load when the player crawls in. Must be in File > Build Profiles.")]
     [SerializeField] private string sceneToLoad = "Vent";
     [SerializeField, Min(0f)] private float fadeDuration = 0.8f;
+    [Tooltip("SpawnPoint id in sceneToLoad where the player comes out. Empty = that scene's normal start.")]
+    [SerializeField] private string arriveAt = "";
+
+    [Header("Remember")]
+    [Tooltip("If set, once the cover is off it stays off when the player comes back to this scene (RoomTravel).")]
+    [SerializeField] private string rememberKey = "";
 
     [Header("Events")]
     public UnityEvent onCoverRemoved;
@@ -59,6 +65,23 @@ public class VentCover : MonoBehaviour
             opening.Interactable = false;
             opening.onUsed.AddListener(Enter);
         }
+
+        if (RoomTravel.IsRemembered(rememberKey))
+            StartOpen();
+    }
+
+    /// <summary>Coming back to this room: the screws and cover are already gone and the opening is usable.</summary>
+    private void StartOpen()
+    {
+        IsCoverOff = true;
+        foreach (InspectPart screw in screws)
+            if (screw != null)
+                screw.gameObject.SetActive(false);
+        screwsOut = CountScrews();
+        if (cover != null)
+            cover.gameObject.SetActive(false);
+        if (opening != null)
+            opening.Interactable = true;
     }
 
     private void Unscrew(Transform screw)
@@ -116,6 +139,7 @@ public class VentCover : MonoBehaviour
 
     private void CoverRemoved()
     {
+        RoomTravel.Remember(rememberKey);
         if (opening != null)
             opening.Interactable = true;
         ItemInspector.ShowMessage(coverOffMessage);
@@ -129,6 +153,7 @@ public class VentCover : MonoBehaviour
             return;
         entering = true;
         onEntered?.Invoke();
+        RoomTravel.SetArrival(arriveAt);
         ScreenFader.FadeAndLoad(sceneToLoad, fadeDuration);
     }
 
