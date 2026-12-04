@@ -401,10 +401,10 @@ public static class VigilDrivewaySetup
 
         return new Mats
         {
-            concrete = Lit("Driveway Concrete", Color.white, concreteTex, new Vector2(4f, 6f), 0f, 0.15f),
-            walk = Lit("Sidewalk Concrete", new Color(0.92f, 0.92f, 0.9f), concreteTex, new Vector2(12f, 1f), 0f, 0.12f),
-            asphalt = Lit("Asphalt", Color.white, asphaltTex, new Vector2(10f, 2f), 0f, 0.25f),
-            curb = Lit("Curb", new Color(0.85f, 0.85f, 0.83f), concreteTex, new Vector2(20f, 1f), 0f, 0.1f),
+            concrete = Lit("Driveway Concrete", Color.white, concreteTex, new Vector2(4f, 6f), 0f, 0.45f),
+            walk = Lit("Sidewalk Concrete", new Color(0.92f, 0.92f, 0.9f), concreteTex, new Vector2(12f, 1f), 0f, 0.45f),
+            asphalt = Lit("Asphalt", Color.white, asphaltTex, new Vector2(10f, 2f), 0f, 0.72f),
+            curb = Lit("Curb", new Color(0.85f, 0.85f, 0.83f), concreteTex, new Vector2(20f, 1f), 0f, 0.4f),
             grass = Lit("Lawn", Color.white, grassTex, new Vector2(8f, 3f), 0f, 0.05f),
             mulch = Lit("Mulch", Color.white, mulchTex, new Vector2(6f, 1f), 0f, 0.05f),
             bark = Lit("Bark", Color.white, barkTex, new Vector2(1f, 3f), 0f, 0.05f),

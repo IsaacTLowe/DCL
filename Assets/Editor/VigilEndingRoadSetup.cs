@@ -694,10 +694,10 @@ public static class VigilEndingRoadSetup
 
         return new Mats
         {
-            asphalt = Lit("Road Asphalt", Color.white, asphaltTex, new Vector2(2f, 60f), 0f, 0.25f),
+            asphalt = Lit("Road Asphalt", Color.white, asphaltTex, new Vector2(2f, 60f), 0f, 0.72f),
             line = Lit("Road Line", new Color(0.55f, 0.46f, 0.16f), null, Vector2.one, 0f, 0.3f),
-            walk = Lit("Sidewalk", Color.white, concreteTex, new Vector2(1f, 120f), 0f, 0.12f),
-            curb = Lit("Curb", new Color(0.8f, 0.8f, 0.78f), concreteTex, new Vector2(1f, 200f), 0f, 0.1f),
+            walk = Lit("Sidewalk", Color.white, concreteTex, new Vector2(1f, 120f), 0f, 0.45f),
+            curb = Lit("Curb", new Color(0.8f, 0.8f, 0.78f), concreteTex, new Vector2(1f, 200f), 0f, 0.4f),
             verge = Lit("Verge Grass", Color.white, grassTex, new Vector2(1f, 80f), 0f, 0.05f),
             forestFloor = Lit("Forest Floor", Color.white, floorTex, new Vector2(30f, 120f), 0f, 0.05f),
             bark = Lit("Tree Bark", Color.white, barkTex, new Vector2(1f, 4f), 0f, 0.05f),
@@ -717,7 +717,7 @@ public static class VigilEndingRoadSetup
             glassLit = Glow("Window Lit", new Color(0.9f, 0.7f, 0.4f), 0.8f),
             doorWood = Lit("Door Wood", new Color(0.25f, 0.17f, 0.11f), barkTex, Vector2.one, 0f, 0.2f),
             garageDark = Lit("Garage Inside", new Color(0.03f, 0.03f, 0.03f), null, Vector2.one, 0f, 0.05f),
-            concrete = Lit("Driveway Concrete", Color.white, concreteTex, new Vector2(2f, 2f), 0f, 0.12f),
+            concrete = Lit("Driveway Concrete", Color.white, concreteTex, new Vector2(2f, 2f), 0f, 0.45f),
             shelterGlass = Lit("Shelter Panel", new Color(0.12f, 0.14f, 0.14f), null, Vector2.one, 0.3f, 0.85f),
             shelterFrame = Lit("Shelter Frame", new Color(0.16f, 0.17f, 0.17f), null, Vector2.one, 0.7f, 0.4f),
             sign = Lit("Sign Blue", new Color(0.05f, 0.12f, 0.3f), null, Vector2.one, 0.2f, 0.5f),
