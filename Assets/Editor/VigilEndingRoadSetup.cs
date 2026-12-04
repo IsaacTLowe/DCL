@@ -451,13 +451,13 @@ public static class VigilEndingRoadSetup
                 // End of the driveway, eye height, looking down the road away from the house.
                 root.transform.SetPositionAndRotation(new Vector3(2.5f, 1.7f, RoadStartZ + 2f), Quaternion.Euler(4f, -4f, 0f));
                 cam.clearFlags = CameraClearFlags.SolidColor;
-                cam.backgroundColor = new Color(0.01f, 0.012f, 0.02f);
+                cam.backgroundColor = new Color(0.045f, 0.05f, 0.068f);
                 cam.farClipPlane = 250f;
             }
             if (root.TryGetComponent(out Light light) && light.type == LightType.Directional)
             {
-                light.intensity = 0.12f;
-                light.color = new Color(0.55f, 0.65f, 1f);
+                light.intensity = 0.42f;
+                light.color = new Color(0.62f, 0.7f, 1f);
                 light.shadows = LightShadows.None;
                 root.transform.rotation = Quaternion.Euler(35f, 150f, 0f);
             }
@@ -468,10 +468,10 @@ public static class VigilEndingRoadSetup
     {
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.ExponentialSquared;
-        RenderSettings.fogDensity = 0.03f;   // clear for ~20 m, mostly gone by ~50 m, nothing past ~70 m
-        RenderSettings.fogColor = new Color(0.01f, 0.012f, 0.02f);
+        RenderSettings.fogDensity = 0.02f;   // clear for ~30 m, mostly gone by ~75 m
+        RenderSettings.fogColor = new Color(0.045f, 0.05f, 0.068f);
         RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(0.035f, 0.04f, 0.055f);
+        RenderSettings.ambientLight = new Color(0.11f, 0.12f, 0.15f);
         RenderSettings.skybox = null;
         RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
     }
