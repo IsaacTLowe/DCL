@@ -13,6 +13,8 @@ public class VentExit : MonoBehaviour
 {
     [Tooltip("Scene to load. Must be in File > Build Profiles.")]
     [SerializeField] private string sceneToLoad = "BoilerRoom";
+    [Tooltip("Pass through this scene on the way (the crawl through the vent). Empty = go straight to Scene To Load.")]
+    [SerializeField] private string viaScene = "VentScene";
     [Tooltip("The vent is up near the ceiling, so it needs a longer reach than a normal item.")]
     [SerializeField, Min(0.1f)] private float interactionDistance = 4f;
     [SerializeField, Min(0f)] private float fadeDuration = 0.8f;
@@ -66,7 +68,6 @@ public class VentExit : MonoBehaviour
             return;
         entering = true;
         onEntered?.Invoke();
-        RoomTravel.SetArrival(arriveAt);
-        ScreenFader.FadeAndLoad(sceneToLoad, fadeDuration);
+        RoomTravel.GoVia(viaScene, sceneToLoad, arriveAt, fadeDuration);
     }
 }

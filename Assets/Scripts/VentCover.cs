@@ -33,6 +33,8 @@ public class VentCover : MonoBehaviour
     [SerializeField] private InspectPart opening;
     [Tooltip("Scene to load when the player crawls in. Must be in File > Build Profiles.")]
     [SerializeField] private string sceneToLoad = "Vent";
+    [Tooltip("Pass through this scene on the way (the crawl through the vent). Empty = go straight to Scene To Load.")]
+    [SerializeField] private string viaScene = "VentScene";
     [SerializeField, Min(0f)] private float fadeDuration = 0.8f;
     [Tooltip("SpawnPoint id in sceneToLoad where the player comes out. Empty = that scene's normal start.")]
     [SerializeField] private string arriveAt = "";
@@ -153,8 +155,7 @@ public class VentCover : MonoBehaviour
             return;
         entering = true;
         onEntered?.Invoke();
-        RoomTravel.SetArrival(arriveAt);
-        ScreenFader.FadeAndLoad(sceneToLoad, fadeDuration);
+        RoomTravel.GoVia(viaScene, sceneToLoad, arriveAt, fadeDuration);
     }
 
     private int CountScrews()

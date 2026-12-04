@@ -38,6 +38,10 @@ public class GarageExitTrigger : MonoBehaviour
             return;
 
         leaving = true;
+        // Stop the room clock so it can't run out during the fade.
+        GameController clock = FindAnyObjectByType<GameController>();
+        if (clock != null)
+            clock.Stop();
         onLeft?.Invoke();
         ScreenFader.FadeAndLoad(sceneToLoad, fadeDuration);
     }
