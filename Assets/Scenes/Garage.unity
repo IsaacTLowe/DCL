@@ -515,6 +515,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 676749a0acbe3c74d8c84951b47920fd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 10236113}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 676749a0acbe3c74d8c84951b47920fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 10236114}
     - targetCorrespondingSourceObject: {fileID: -643369849244796005, guid: 676749a0acbe3c74d8c84951b47920fd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 10236112}
@@ -612,6 +615,27 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onOpened:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &10236114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 10236110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713001c4649de07479fefaf5d9033a1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorRattle
+  rattleSound: {fileID: 8300000, guid: 1b0370ac954ab114faa28be2eb694bf8, type: 3}
+  volume: 0.9
+  interactionDistance: 3
+  shakeDistance: 0.004
+  shakeTime: 0.45
+  message: 
+  onRattled:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &11331974
@@ -3188,6 +3212,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1012482060}
+  - component: {fileID: 1012482062}
+  - component: {fileID: 1012482061}
   m_Layer: 0
   m_Name: Wall vent
   m_TagString: Untagged
@@ -19915,6 +19941,46 @@ Transform:
   - {fileID: 1936330628}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &1012482061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150264252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a20d18a0143384b47bb949dd9926a6c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VentExit
+  sceneToLoad: BoilerRoom
+  interactionDistance: 4
+  fadeDuration: 0.8
+  arriveAt: BoilerRoomVent
+  onEntered:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!65 &1012482062
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150264252}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3273125, y: 0.6394429, z: 0.14}
+  m_Center: {x: 0, y: 0, z: -0.06}
 --- !u!1001 &1013412720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23462,6 +23528,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1163413094}
   - component: {fileID: 1163413095}
+  - component: {fileID: 1163413096}
   m_Layer: 0
   m_Name: Closed wooden garage door
   m_TagString: Untagged
@@ -23523,6 +23590,27 @@ MonoBehaviour:
   motorVolume: 0.8
   openedMessage: 
   onOpened:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1163413096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1163413093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713001c4649de07479fefaf5d9033a1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorRattle
+  rattleSound: {fileID: 8300000, guid: 1b0370ac954ab114faa28be2eb694bf8, type: 3}
+  volume: 0.9
+  interactionDistance: 3
+  shakeDistance: 0.004
+  shakeTime: 0.45
+  message: 
+  onRattled:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &1166269910
@@ -30864,31 +30952,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.20000002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -2.335336
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.11266327
+      value: -0.7500001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: -0.00000006322028
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.14780949
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7071068
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.7071068
+      value: -0.98901594
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04b204cee7095944e99cd977486a1d9a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -40675,8 +40763,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1972120634}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.2419219, z: 0, w: 0.9702957}
-  m_LocalPosition: {x: -2.6, y: 1.06, z: -2.7}
+  m_LocalRotation: {x: 0, y: 0.47185796, z: 0, w: 0.8816746}
+  m_LocalPosition: {x: 3, y: 1.06, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
