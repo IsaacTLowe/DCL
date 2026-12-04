@@ -517,7 +517,7 @@ PrefabInstance:
       addedObject: {fileID: 10236113}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 676749a0acbe3c74d8c84951b47920fd, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 10236114}
+      addedObject: {fileID: 2062138539}
     - targetCorrespondingSourceObject: {fileID: -643369849244796005, guid: 676749a0acbe3c74d8c84951b47920fd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 10236112}
@@ -615,27 +615,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onOpened:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &10236114
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 10236110}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 713001c4649de07479fefaf5d9033a1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DoorRattle
-  rattleSound: {fileID: 8300000, guid: 1b0370ac954ab114faa28be2eb694bf8, type: 3}
-  volume: 0.9
-  interactionDistance: 3
-  shakeDistance: 0.004
-  shakeTime: 0.45
-  message: 
-  onRattled:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &11331974
@@ -1405,6 +1384,7 @@ MonoBehaviour:
   displayName: Tire
   description: The number 3 is written in chalk on the side
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 0
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -2485,6 +2465,7 @@ MonoBehaviour:
   displayName: Tire
   description: The number 4 is written in chalk on the side
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 0
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -4071,6 +4052,7 @@ MonoBehaviour:
   displayName: Tire
   description: The number 2 is written in chalk on the side
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 0
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -5993,6 +5975,7 @@ MonoBehaviour:
   description: A small tire pressure gauge. Useful for checking tire pressure. You
     hold onto it.
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 1
   collectOnInspect: 1
   inspectModel: {fileID: 0}
@@ -8198,6 +8181,57 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.6, y: 0.9, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &444447255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 444447257}
+  - component: {fileID: 444447256}
+  m_Layer: 0
+  m_Name: Ending exit (driveway)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &444447256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444447255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d835b0cc2e907a8499475712481336bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarageExitTrigger
+  sceneToLoad: EndingScene1
+  garageDoor: {fileID: 1163413095}
+  size: {x: 22, y: 5, z: 8.6}
+  fadeDuration: 1.5
+  onLeft:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &444447257
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444447255}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.5, z: 10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &444524778
 GameObject:
   m_ObjectHideFlags: 0
@@ -19913,6 +19947,7 @@ MonoBehaviour:
   displayName: Breaker Pannel
   description: The breaker panel seems to be misconfigured.
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 1
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -27273,6 +27308,7 @@ MonoBehaviour:
   displayName: Breaker Manual
   description: I bet these are the notes to fix the breaker panel.
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 1
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -29326,6 +29362,7 @@ MonoBehaviour:
   displayName: Tire
   description: The number 1 is written in chalk on the side
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 0
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -37270,6 +37307,7 @@ MonoBehaviour:
   displayName: Sticky note
   description: Stuck on the wall above the work table.
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 1
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -40019,6 +40057,7 @@ MonoBehaviour:
   displayName: Switch box
   description: A metal box with a combination padlock. Click a wheel to turn it.
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 1
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -42515,6 +42554,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.66272116, y: 0.9499999, z: 0.8253088}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2062138539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 10236110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713001c4649de07479fefaf5d9033a1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorRattle
+  rattleSound: {fileID: 8300000, guid: 1b0370ac954ab114faa28be2eb694bf8, type: 3}
+  volume: 0.9
+  interactionDistance: 3
+  shakeDistance: 0.004
+  shakeTime: 0.45
+  message: 
+  onRattled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2063553916
 GameObject:
   m_ObjectHideFlags: 0
@@ -43713,3 +43773,4 @@ SceneRoots:
   - {fileID: 1764655993}
   - {fileID: 1735335430}
   - {fileID: 1352380922}
+  - {fileID: 444447257}

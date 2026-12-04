@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Garage.unity
     guid: 34752a706fad86c42920fbff392668ab
   - enabled: 1
+    path: Assets/Scenes/EndingScene1.unity
+    guid: 2390c2cc57a66854aa49b6e289b71e7e
+  - enabled: 1
     path: Assets/Scenes/Credits.unity
     guid: f7955f04c1540d14eb448bc58e95fe93
   m_configObjects:
