@@ -14,6 +14,9 @@ public class InspectableItem : MonoBehaviour
 
     [Header("Interaction")]
     [SerializeField, Min(0.1f)] private float interactionDistance = 3f;
+    [Tooltip("Extra room around the object that still counts as clicking it (meters), for small things that " +
+             "are fiddly to aim at. Only affects clicking it in the world, not the inspect view.")]
+    [SerializeField, Min(0f)] private float clickPadding = 0f;
     [Tooltip("Hide the object in the world while it's being inspected (looks like you picked it up).")]
     [SerializeField] private bool hideWhileInspecting = true;
     [Tooltip("Keep the object gone after closing. The player took it.")]
@@ -56,14 +59,40 @@ public class InspectableItem : MonoBehaviour
             return;
 
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f)); // crosshair
-        if (!Physics.Raycast(ray, out RaycastHit hit, interactionDistance, ~0, QueryTriggerInteraction.Ignore))
-            return;
+        bool hitSomething = Physics.Raycast(ray, out RaycastHit hit, interactionDistance, ~0, QueryTriggerInteraction.Ignore);
+        if (hitSomething)
+        {
+            Transform hitTransform = hit.collider.transform;
+            if (hitTransform == transform || hitTransform.IsChildOf(transform))
+            {
+                Inspect();
+                return;
+            }
+        }
 
-        Transform hitTransform = hit.collider.transform;
-        if (hitTransform != transform && !hitTransform.IsChildOf(transform))
-            return;
+        // Near miss: count it if the crosshair passes through the padded box around the object
+        // and nothing else is in the way first.
+        if (clickPadding > 0f && TryGetWorldBounds(out Bounds bounds))
+        {
+            bounds.Expand(clickPadding * 2f);
+            if (bounds.IntersectRay(ray, out float distance) && distance <= interactionDistance &&
+                (!hitSomething || distance <= hit.distance + 0.01f))
+                Inspect();
+        }
+    }
 
-        Inspect();
+    private bool TryGetWorldBounds(out Bounds bounds)
+    {
+        bounds = default;
+        bool any = false;
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+        {
+            if (!r.enabled)
+                continue;
+            if (!any) { bounds = r.bounds; any = true; }
+            else bounds.Encapsulate(r.bounds);
+        }
+        return any;
     }
 
     /// <summary>Opens the inspect view for this item. Works even if the item is hidden/collected.</summary>

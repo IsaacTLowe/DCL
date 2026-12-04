@@ -10935,6 +10935,7 @@ MonoBehaviour:
   displayName: Vent
   description: A vent high up by the ceiling. Two screws hold the cover on.
   interactionDistance: 7
+  clickPadding: 0
   hideWhileInspecting: 1
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -11927,6 +11928,7 @@ MonoBehaviour:
   displayName: Item
   description: This is the Test Item. Watch me Spin!!!
   interactionDistance: 3
+  clickPadding: 0
   hideWhileInspecting: 1
   collectOnInspect: 0
   inspectModel: {fileID: 0}
@@ -16100,6 +16102,7 @@ MonoBehaviour:
   displayName: Toolbox
   description: A heavy red toolbox. Two latches hold the lid shut.
   interactionDistance: 3.5
+  clickPadding: 0.15
   hideWhileInspecting: 1
   collectOnInspect: 0
   inspectModel: {fileID: 0}
