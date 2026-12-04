@@ -32,6 +32,7 @@ public static class VigilSwitchBoxSetup
 
     // ---- box size (meters). Local frame: X = right, Y = up, -Z = out of the wall toward the player.
     private const float W = 0.26f, H = 0.34f, D = 0.10f, Sheet = 0.008f;
+    private const float PadlockScale = 1.8f;      // how much bigger than a real padlock, so the digits are readable
 
     private struct Mats
     {
@@ -161,7 +162,10 @@ public static class VigilSwitchBoxSetup
         // ---- padlock through the staple ----
         GameObject padlockObject = new GameObject("Combination padlock");
         padlockObject.transform.SetParent(r, false);
-        padlockObject.transform.localPosition = new Vector3(W * 0.5f - 0.004f, -0.04f, -D - 0.026f);
+        // Scaled up around the staple so the shackle still runs through it; at real size the dials were unreadable.
+        Vector3 staplePosition = new Vector3(W * 0.5f - 0.004f, 0f, -D - 0.018f);
+        padlockObject.transform.localPosition = staplePosition + (new Vector3(W * 0.5f - 0.004f, -0.04f, -D - 0.026f) - staplePosition) * PadlockScale;
+        padlockObject.transform.localScale = Vector3.one * PadlockScale;
         Block(padlockObject.transform, "Lock body", Vector3.zero, new Vector3(0.052f, 0.058f, 0.022f), m.brass);
 
         GameObject shackle = new GameObject("Shackle");
