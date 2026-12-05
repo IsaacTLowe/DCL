@@ -5,11 +5,10 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// The VentScene, between the Boiler Room and the Garage. Whichever vent the player crawled into, Continue()
-/// carries them on to the other room and puts them at that room's vent (RoomTravel.GoVia / TakeOnward).
-/// Until the vent level is built it shows a placeholder screen: Enter keeps crawling.
-/// When you build the real crawl, turn off Show Placeholder and call Continue() from the end of it
-/// (e.g. a trigger's UnityEvent).
+/// The VentScene, between the Boiler Room and the Garage.
+/// Placeholder on: a text screen, Enter carries the player on to the room they were heading for.
+/// Placeholder off (the real crawl, Vigil > Build Vent Crawl): the player starts at the SpawnPoint
+/// "Toward" + destination, i.e. the end of the duct they came in at; each end's vent leads to its own room.
 /// </summary>
 public class VentPassage : MonoBehaviour
 {
@@ -25,6 +24,8 @@ public class VentPassage : MonoBehaviour
         "You squeeze into the vent and crawl through the dark, dust and cold metal under your hands...\n" +
         "<size=70%>(Placeholder: the vent level goes here.)</size>";
 
+    public const string ArrivalPrefix = "Toward";
+
     private string destination;
     private string arrival;
     private bool leaving;
@@ -36,6 +37,8 @@ public class VentPassage : MonoBehaviour
             destination = fallbackScene;
             arrival = fallbackArrival;
         }
+        if (!showPlaceholder)
+            RoomTravel.SetArrival(ArrivalPrefix + destination);
     }
 
     private void Start()

@@ -5,9 +5,9 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// One-time setup: Vigil > Set Up Garage Timer.
-/// Adds "Game Controller (7 min timer)" to the Garage: the same GameController clock as the Boiler Room, starting at 7:00
-/// every time the Garage loads (so whatever was left on the Boiler Room clock is replaced). It turns red under 1:00,
-/// and at 0:00 shows "Out of time" and restarts the Garage. Walking out the garage door to the ending stops it.
+/// Adds "Game Controller (7 min timer)" to the Garage: the shared run clock (GameController), carrying on from the
+/// Boiler Room. It turns red under 1:00, and at 0:00 shows "Out of time" and restarts the run.
+/// Walking out the garage door to the ending stops it.
 /// Runs by itself the first time Unity compiles it. Safe to run again. The Garage is saved for you.
 /// </summary>
 [InitializeOnLoad]
@@ -15,7 +15,6 @@ public static class VigilGarageTimerSetup
 {
     private const string GaragePath = "Assets/Scenes/Garage.unity";
     private const string ObjectName = "Game Controller (7 min timer)";
-    private const float StartSeconds = 7f * 60f;
     private const float WarningSeconds = 60f;
 
     static VigilGarageTimerSetup()
@@ -71,7 +70,6 @@ public static class VigilGarageTimerSetup
         }
 
         var so = new SerializedObject(game);
-        so.FindProperty("startTime").floatValue = StartSeconds;
         so.FindProperty("warningTime").floatValue = WarningSeconds;
         so.FindProperty("restartOnTimeUp").boolValue = true;
         so.ApplyModifiedPropertiesWithoutUndo();
@@ -80,6 +78,6 @@ public static class VigilGarageTimerSetup
         EditorSceneManager.SaveScene(garage);
         if (openedHere)
             EditorSceneManager.CloseScene(garage, true);
-        Debug.Log("Vigil garage timer added: 7:00, same clock as the Boiler Room.");
+        Debug.Log("Vigil garage timer added: the shared run clock, same as the Boiler Room.");
     }
 }
