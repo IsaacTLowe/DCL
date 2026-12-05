@@ -6,17 +6,25 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Room timer. Counts down from startTime as soon as the scene starts. Win() stops the clock and
-/// shows the win message: ExitDoor calls it when the player opens the unlocked exit door.
+/// Run timer. One 15-minute countdown shared by every gameplay scene: it carries on from scene to scene
+/// and starts fresh when the main menu loads. Scenes without a GameController get one automatically
+/// (except the menus and the ending, see NoClockScenes). Win() stops the clock and shows the win message:
+/// ExitDoor calls it when the player opens the unlocked exit door.
 /// (Optionally, closing the inspect view on a Win Item can also win; leave Win Item empty to turn that off.)
-/// At zero, shows a message and restarts the room. Put it on an empty GameObject. It builds its own UI.
+/// At zero, shows a message and restarts the whole run from the first room. It builds its own UI.
 /// </summary>
 public class GameController : MonoBehaviour
 {
+    private const float RunSeconds = 15f * 60f;
+    private const string FirstRoom = "BoilerRoom";
+    private static readonly string[] NoClockScenes = { "MainMenu", "EndingScene1", "FinalScore", "Credits" };
+
+    // Time left in the current run, carried across scene loads. Negative = the next clock starts a new run.
+    private static float runRemaining = -1f;
+
     [Header("Timer")]
-    [SerializeField, Min(1f)] private float startTime = 60f;
     [Tooltip("Below this many seconds the clock turns red.")]
-    [SerializeField, Min(0f)] private float warningTime = 10f;
+    [SerializeField, Min(0f)] private float warningTime = 60f;
     [Header("Win condition")]
     [Tooltip("Optional. Inspecting this item and closing the view (Esc / X) also wins. Leave empty when the exit door is the win.")]
     [SerializeField] private InspectableItem winItem;
@@ -35,7 +43,7 @@ public class GameController : MonoBehaviour
     [Header("Out of time")]
     [SerializeField] private string timeUpMessage = "Out of time";
     [SerializeField, Min(0f)] private float restartDelay = 3f;
-    [Tooltip("Off: only fire onTimeUp, e.g. to play a scare instead of restarting.")]
+    [Tooltip("Off: only fire onTimeUp, e.g. to play a scare instead of restarting the run.")]
     [SerializeField] private bool restartOnTimeUp = true;
 
     [Header("Look")]
@@ -53,6 +61,30 @@ public class GameController : MonoBehaviour
     private TMP_Text clockText;
     private TMP_Text messageText;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        runRemaining = -1f;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (mode != LoadSceneMode.Single)
+            return;
+        if (scene.buildIndex == 0)
+            runRemaining = -1f;
+        if (System.Array.IndexOf(NoClockScenes, scene.name) >= 0)
+            return;
+        foreach (GameObject root in scene.GetRootGameObjects())
+            if (root.GetComponentInChildren<GameController>(true) != null)
+                return;
+        GameObject clock = new GameObject("Game Controller");
+        SceneManager.MoveGameObjectToScene(clock, scene);
+        clock.AddComponent<GameController>();
+    }
+
     private void Start()
     {
         BuildUi();
@@ -63,7 +95,7 @@ public class GameController : MonoBehaviour
         if (winItem != null)
             winItem.onInspectClosed.AddListener(OnWinItemClosed);
 
-        TimeRemaining = startTime;
+        TimeRemaining = runRemaining >= 0f ? runRemaining : RunSeconds;
         IsRunning = true;
         RefreshClock();
     }
@@ -91,6 +123,7 @@ public class GameController : MonoBehaviour
         // Scaled time on purpose: the clock keeps ticking while inspecting items, using the
         // keypad, or solving the letter, because none of those pause the game.
         TimeRemaining = Mathf.Max(TimeRemaining - Time.deltaTime, 0f);
+        runRemaining = TimeRemaining;
         RefreshClock();
 
         if (TimeRemaining <= 0f)
@@ -147,7 +180,10 @@ public class GameController : MonoBehaviour
     private IEnumerator RestartAfterDelay()
     {
         yield return new WaitForSecondsRealtime(restartDelay);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        runRemaining = -1f;
+        PlayerInventory.Clear();
+        RoomTravel.Reset();
+        SceneManager.LoadScene(FirstRoom);
     }
 
     private void RefreshClock()

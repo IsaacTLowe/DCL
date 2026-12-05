@@ -35,6 +35,12 @@ public class InspectableItem : MonoBehaviour
 
     public string DisplayName => displayName;
     public string Description => description;
+
+    public void SetText(string newName, string newDescription)
+    {
+        displayName = newName;
+        description = newDescription;
+    }
     public GameObject InspectModel => inspectModel;
     public bool IsCollected { get; private set; }
 

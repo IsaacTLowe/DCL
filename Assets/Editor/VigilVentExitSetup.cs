@@ -61,6 +61,9 @@ public static class VigilVentExitSetup
             return;
         }
 
+        if (vent.GetComponentInChildren<VentCover>(true) != null)
+            return;   // already an inspectable hole (Vigil > Build Vent Crawl)
+
         Undo.IncrementCurrentGroup();
         Undo.SetCurrentGroupName("Set Up Garage Vent Exit");
         int undoGroup = Undo.GetCurrentGroup();
