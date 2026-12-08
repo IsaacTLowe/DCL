@@ -567,6 +567,13 @@ public class ItemInspector : MonoBehaviour
         Instance.messageTimer = Instance.messageDuration;
     }
 
+    /// <summary>Re-reads the open item's name, e.g. after a puzzle renames it.</summary>
+    public static void RefreshTitle()
+    {
+        if (Instance != null && Instance.currentItem != null)
+            Instance.titleText.text = Instance.currentItem.DisplayName;
+    }
+
     private void RestoreDescription()
     {
         string description = currentItem != null ? currentItem.Description : "";

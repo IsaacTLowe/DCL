@@ -15,8 +15,8 @@ EditorBuildSettings:
     path: Assets/Scenes/Garage.unity
     guid: 34752a706fad86c42920fbff392668ab
   - enabled: 1
-    path: Assets/Scenes/LivingRoom.unity
-    guid: 65ed52400b3d94e4eac7ade414bd0dca
+    path: Assets/Scenes/VentScene.unity
+    guid: bdb6a766c557b9c48a77d439b406bc50
   - enabled: 1
     path: Assets/Scenes/EndingScene1.unity
     guid: 2390c2cc57a66854aa49b6e289b71e7e

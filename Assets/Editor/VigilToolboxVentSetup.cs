@@ -45,7 +45,7 @@ public static class VigilToolboxVentSetup
     // ---- toolbox size (meters) ----
     private const float BoxWidth = 0.5f, BoxDepth = 0.24f, BoxHeight = 0.2f, Wall = 0.012f, LidHeight = 0.06f;
 
-    private struct Materials
+    internal struct Materials
     {
         public Material red, interior, metal, black, screwdriverHandle, hole, tunnel;
     }
@@ -405,7 +405,7 @@ public static class VigilToolboxVentSetup
 
     // ------------------------------------------------------------------ helpers
 
-    private static Materials CreateMaterials()
+    internal static Materials CreateMaterials()
     {
         if (!AssetDatabase.IsValidFolder(MaterialFolder))
             AssetDatabase.CreateFolder(MaterialFolderParent, "ToolboxVent");
@@ -422,7 +422,7 @@ public static class VigilToolboxVentSetup
         };
     }
 
-    private static Material GetOrCreateMaterial(string name, Color color, float metallic, float smoothness, bool unlit = false)
+    internal static Material GetOrCreateMaterial(string name, Color color, float metallic, float smoothness, bool unlit = false)
     {
         string path = $"{MaterialFolder}/{name}.mat";
         Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -500,7 +500,7 @@ public static class VigilToolboxVentSetup
         return t;
     }
 
-    private static GameObject Box(string name, Transform parent, Vector3 localPosition, Vector3 size, Material material, bool collider = true)
+    internal static GameObject Box(string name, Transform parent, Vector3 localPosition, Vector3 size, Material material, bool collider = true)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
         go.name = name;

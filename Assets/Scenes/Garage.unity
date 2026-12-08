@@ -3193,8 +3193,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1012482060}
-  - component: {fileID: 1012482062}
-  - component: {fileID: 1012482061}
   m_Layer: 0
   m_Name: Wall vent
   m_TagString: Untagged
@@ -8100,6 +8098,8 @@ GameObject:
   - component: {fileID: 1936330628}
   - component: {fileID: 196946292}
   - component: {fileID: 947775973}
+  - component: {fileID: 1936330630}
+  - component: {fileID: 1936330629}
   m_Layer: 0
   m_Name: Dark vent opening
   m_TagString: Untagged
@@ -19973,49 +19973,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 734621275}
-  - {fileID: 1936330628}
+  - {fileID: 1023128265}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!114 &1012482061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 150264252}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a20d18a0143384b47bb949dd9926a6c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VentExit
-  sceneToLoad: BoilerRoom
-  interactionDistance: 4
-  fadeDuration: 0.8
-  arriveAt: BoilerRoomVent
-  onEntered:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!65 &1012482062
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 150264252}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.3273125, y: 0.6394429, z: 0.14}
-  m_Center: {x: 0, y: 0, z: -0.06}
 --- !u!1001 &1013412720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20561,6 +20521,104 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1023128264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1023128265}
+  - component: {fileID: 1023128267}
+  - component: {fileID: 1023128266}
+  m_Layer: 0
+  m_Name: Open vent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1023128265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023128264}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.656613e-10, y: 0, z: -0.002999783}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1936330628}
+  m_Father: {fileID: 1012482060}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1023128266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023128264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49123feabacab4bb693aadb44ce55f06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VentCover
+  screws: []
+  unscrewTurns: 3
+  unscrewDistance: 0.025
+  unscrewDuration: 1
+  unscrewSound: {fileID: 0}
+  unscrewVolume: 1
+  cover: {fileID: 0}
+  coverFallDuration: 0.6
+  coverOffSound: {fileID: 0}
+  coverOffVolume: 1
+  coverOffMessage: The cover's off. Click the opening to crawl in.
+  opening: {fileID: 1936330629}
+  sceneToLoad: BoilerRoom
+  viaScene: VentScene
+  fadeDuration: 0.8
+  arriveAt: BoilerRoomVent
+  rememberKey: 
+  openName: Hole where vent used to be...
+  openDescription: Click the opening to crawl through.
+  onCoverRemoved:
+    m_PersistentCalls:
+      m_Calls: []
+  onEntered:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1023128267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023128264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b5cfb8e8f03ed342a964e4a47d3c8a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InspectableItem
+  displayName: Hole where vent used to be...
+  description: 
+  interactionDistance: 4
+  clickPadding: 0.05
+  hideWhileInspecting: 0
+  collectOnInspect: 0
+  inspectModel: {fileID: 0}
+  useCustomStartRotation: 0
+  customStartRotation: {x: 0, y: 0, z: 0}
+  onInspectOpened:
+    m_PersistentCalls:
+      m_Calls: []
+  onInspectClosed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1025968502
 GameObject:
   m_ObjectHideFlags: 0
@@ -23268,7 +23326,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82b757dced48a40b5bb89fb3f57caf1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameController
-  startTime: 420
   warningTime: 60
   winItem: {fileID: 0}
   lockboxDoor: {fileID: 0}
@@ -45175,13 +45232,54 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 437430479}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.003}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.2473124, y: 0.55944294, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1012482060}
+  m_Father: {fileID: 1023128265}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1936330629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437430479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1efbc6c6ce7ea453097b5258d901bd6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InspectPart
+  interactable: 1
+  singleUse: 1
+  requiredItemId: 
+  missingItemMessage: 
+  useMessage: 
+  onUsed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!65 &1936330630
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437430479}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 0.02}
+  m_Center: {x: 0.000000059604645, y: 0, z: 0}
 --- !u!1 &1939949037
 GameObject:
   m_ObjectHideFlags: 0

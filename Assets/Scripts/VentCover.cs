@@ -5,6 +5,8 @@ using UnityEngine.Events;
 /// Screwed-on vent cover the player can crawl through. Goes on the vent root, next to its InspectableItem.
 /// In the inspect view: click each screw (an InspectPart that needs the screwdriver) to back it out.
 /// When every screw is out the cover pops off, and clicking the dark opening behind it loads sceneToLoad.
+/// With no screws it's an already-open hole: inspect it and click the opening to crawl through.
+/// Once open, the InspectableItem is renamed to Open Name / Open Description.
 /// Built by Vigil > Set Up Toolbox and Vent. The root's local -Z points out of the wall.
 /// </summary>
 public class VentCover : MonoBehaviour
@@ -43,6 +45,10 @@ public class VentCover : MonoBehaviour
     [Tooltip("If set, once the cover is off it stays off when the player comes back to this scene (RoomTravel).")]
     [SerializeField] private string rememberKey = "";
 
+    [Header("Once open")]
+    [SerializeField] private string openName = "Hole where vent used to be...";
+    [SerializeField, TextArea(1, 3)] private string openDescription = "Click the opening to crawl through.";
+
     [Header("Events")]
     public UnityEvent onCoverRemoved;
     public UnityEvent onEntered;
@@ -68,7 +74,7 @@ public class VentCover : MonoBehaviour
             opening.onUsed.AddListener(Enter);
         }
 
-        if (RoomTravel.IsRemembered(rememberKey))
+        if (CountScrews() == 0 || RoomTravel.IsRemembered(rememberKey))
             StartOpen();
     }
 
@@ -84,6 +90,15 @@ public class VentCover : MonoBehaviour
             cover.gameObject.SetActive(false);
         if (opening != null)
             opening.Interactable = true;
+        ShowAsHole();
+    }
+
+    private void ShowAsHole()
+    {
+        InspectableItem item = GetComponent<InspectableItem>();
+        if (item != null)
+            item.SetText(openName, openDescription);
+        ItemInspector.RefreshTitle();
     }
 
     private void Unscrew(Transform screw)
@@ -144,6 +159,7 @@ public class VentCover : MonoBehaviour
         RoomTravel.Remember(rememberKey);
         if (opening != null)
             opening.Interactable = true;
+        ShowAsHole();
         ItemInspector.ShowMessage(coverOffMessage);
         onCoverRemoved?.Invoke();
     }
