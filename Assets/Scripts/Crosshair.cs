@@ -4,7 +4,6 @@ using UnityEngine.UI;
 public class Crosshair : MonoBehaviour
 {
     [SerializeField] private float size = 15f;
-    [SerializeField] private Color color = new Color(1f, 1f, 1f, 0.9f);
 
     private GameObject canvasObject;
 
@@ -22,15 +21,13 @@ public class Crosshair : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
 
-        GameObject dot = new GameObject("Dot", typeof(RectTransform), typeof(Image), typeof(Outline));
+        GameObject dot = new GameObject("Dot", typeof(RectTransform), typeof(Image));
         dot.transform.SetParent(canvasObject.transform, false);
         ((RectTransform)dot.transform).sizeDelta = new Vector2(size, size);
 
         Image image = dot.GetComponent<Image>();
         image.sprite = CreateCircle();
-        image.color = color;
         image.raycastTarget = false;
-        dot.GetComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.6f);
     }
 
     private void Update()
@@ -42,6 +39,7 @@ public class Crosshair : MonoBehaviour
     {
         const int resolution = 64;
         float radius = resolution / 2f;
+        float innerRadius = radius * 0.65f;   // white fill; the rest of the radius is the black border
 
         Texture2D texture = new Texture2D(resolution, resolution, TextureFormat.RGBA32, true);
         texture.wrapMode = TextureWrapMode.Clamp;
@@ -51,7 +49,9 @@ public class Crosshair : MonoBehaviour
             for (int x = 0; x < resolution; x++)
             {
                 float distance = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(radius, radius));
-                texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(radius - distance)));
+                Color fill = Color.Lerp(Color.white, Color.black, Mathf.Clamp01(distance - innerRadius));
+                fill.a = Mathf.Clamp01(radius - distance);
+                texture.SetPixel(x, y, fill);
             }
         }
 

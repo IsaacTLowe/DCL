@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 1004572633}
   - component: {fileID: 1004572632}
   m_Layer: 0
-  m_Name: Placeholder - final score
+  m_Name: Final Score
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -149,8 +149,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceholderScene
   title: Final Score
-  message: '<size=70%>(Placeholder: the final score screen goes here.)</size>'
+  message: 
   returnScene: MainMenu
+  showRunResult: 1
 --- !u!4 &1004572633
 Transform:
   m_ObjectHideFlags: 0
