@@ -97,6 +97,14 @@ public class LetterPuzzle : MonoBehaviour
     private void Start()
     {
         // Every TornPiece has recorded its solved pose in Awake, so it's safe to move them now.
+        if (RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
+        {
+            foreach (TornPiece piece in pieces)
+                piece.PlaceSolved();
+            placedCount = pieces.Count;
+            Solve();
+            return;
+        }
         for (int i = 0; i < pieces.Count; i++)
             pieces[i].Scatter(scatterRange, playArea, (i + 1) * stackStep);
     }
@@ -243,6 +251,7 @@ public class LetterPuzzle : MonoBehaviour
     private void Solve()
     {
         IsSolved = true;
+        RoomTravel.Remember(RoomTravel.KeyFor(this));
         if (glow != null)
             glow.SetActive(true);
         if (hintText != null)

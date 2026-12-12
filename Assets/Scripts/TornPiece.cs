@@ -36,6 +36,14 @@ public class TornPiece : MonoBehaviour
         transform.localRotation = Quaternion.AngleAxis(90f * turns, Vector3.up) * solvedRot;
     }
 
+    /// <summary>Puts the piece straight into its solved spot (puzzle solved on an earlier visit).</summary>
+    public void PlaceSolved()
+    {
+        transform.localPosition = solvedPos;
+        transform.localRotation = solvedRot;
+        IsPlaced = true;
+    }
+
     /// <summary>Spins the piece 90° flat on the desk, around its own center.</summary>
     public void RotateQuarterTurn(bool clockwise = true)
     {

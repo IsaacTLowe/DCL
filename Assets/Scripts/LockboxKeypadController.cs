@@ -9,7 +9,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Opens the lockbox keypad when one of this object's colliders (or a child collider)
-/// is clicked, and handles the keypad's display and button events.
+/// is clicked, and handles the keypad's display and button events. The display shows one box per
+/// digit of the access code, so the player can see how long the code is.
 /// </summary>
 public class LockboxKeypadController : MonoBehaviour
 {
@@ -22,11 +23,8 @@ public class LockboxKeypadController : MonoBehaviour
     [Header("Interaction")]
     [SerializeField, Min(0.1f)] private float interactionDistance = 4f;
     [SerializeField] private string accessCode = "1357";
-    [SerializeField, Min(1)] private int maximumCodeLength = 8;
     [Tooltip("Show the typed digits instead of dots. Handy for long codes.")]
     [SerializeField] private bool showDigits = false;
-    [Tooltip("What the display shows before anything is typed.")]
-    [SerializeField] private string emptyText = "----";
 
     [Header("Camera focus")]
     [SerializeField, Min(0.1f)] private float cameraFocusDistance = 1.05f;
@@ -63,6 +61,11 @@ public class LockboxKeypadController : MonoBehaviour
     private float storedCameraFieldOfView;
     private Coroutine cameraTransition;
     private AudioSource audioSource;
+    private TMP_Text[] digitTexts;
+    private Outline[] digitOutlines;
+
+    private static readonly Color DigitOutlineColor = new Color(1f, 1f, 1f, 0.35f);
+    private static readonly Color NextDigitOutlineColor = new Color(1f, 1f, 1f, 0.95f);
 
     private void Awake()
     {
@@ -73,10 +76,20 @@ public class LockboxKeypadController : MonoBehaviour
             keypadCanvasGroup = keypadCanvas.GetComponent<CanvasGroup>();
 
         SetKeypadInputEnabled(false);
+        BuildDigitBoxes();
 
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         audioSource.spatialBlend = 0f; // 2D: the camera is right up against the keypad
+    }
+
+    // Unlocked on an earlier visit to this room: stay unlocked and re-run what unlocking does.
+    private void Start()
+    {
+        if (!RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
+            return;
+        isUnlocked = true;
+        onUnlocked?.Invoke();
     }
 
     private void OnDisable()
@@ -113,7 +126,7 @@ public class LockboxKeypadController : MonoBehaviour
     /// <summary>Bound to the digit buttons in the keypad Canvas.</summary>
     public void PressDigit(string digit)
     {
-        if (!isOpen || !keypadInputEnabled || string.IsNullOrEmpty(digit) || enteredCode.Length >= maximumCodeLength)
+        if (!isOpen || !keypadInputEnabled || string.IsNullOrEmpty(digit) || enteredCode.Length >= accessCode.Length)
             return;
 
         enteredCode += digit[0];
@@ -158,6 +171,7 @@ public class LockboxKeypadController : MonoBehaviour
         }
 
         isUnlocked = true;
+        RoomTravel.Remember(RoomTravel.KeyFor(this));
         SetKeypadInputEnabled(false);
         onUnlocked?.Invoke();
         StartCoroutine(CloseAfterUnlock());
@@ -391,11 +405,63 @@ public class LockboxKeypadController : MonoBehaviour
             SubmitCode();
     }
 
+    // One box per code digit, laid out inside the old code display's rect, which now just holds them.
+    private void BuildDigitBoxes()
+    {
+        if (codeDisplay == null)
+            return;
+
+        codeDisplay.text = "";
+        Rect area = ((RectTransform)codeDisplay.transform).rect;
+        int count = accessCode.Length;
+        const float gap = 8f;
+        float size = Mathf.Min(area.height, (area.width - gap * (count - 1)) / count);
+
+        digitTexts = new TMP_Text[count];
+        digitOutlines = new Outline[count];
+        for (int index = 0; index < count; index++)
+        {
+            GameObject box = new GameObject($"Digit {index + 1}", typeof(RectTransform), typeof(Image), typeof(Outline));
+            box.transform.SetParent(codeDisplay.transform, false);
+            RectTransform boxRect = box.GetComponent<RectTransform>();
+            boxRect.sizeDelta = new Vector2(size, size);
+            boxRect.anchoredPosition = new Vector2((index - (count - 1) * 0.5f) * (size + gap), 0f);
+
+            Image background = box.GetComponent<Image>();
+            background.color = new Color(1f, 1f, 1f, 0.08f);
+            background.raycastTarget = false;
+            digitOutlines[index] = box.GetComponent<Outline>();
+            digitOutlines[index].effectDistance = new Vector2(2f, -2f);
+
+            GameObject label = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            label.transform.SetParent(box.transform, false);
+            RectTransform labelRect = label.GetComponent<RectTransform>();
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.sizeDelta = Vector2.zero;
+
+            TextMeshProUGUI text = label.GetComponent<TextMeshProUGUI>();
+            text.font = codeDisplay.font;
+            text.fontSize = size * 0.7f;
+            text.color = codeDisplay.color;
+            text.alignment = TextAlignmentOptions.Center;
+            text.raycastTarget = false;
+            digitTexts[index] = text;
+        }
+        RefreshCodeDisplay();
+    }
+
     private void RefreshCodeDisplay()
     {
-        if (codeDisplay != null)
-            codeDisplay.text = enteredCode.Length == 0 ? emptyText
-                : showDigits ? enteredCode : new string('\u2022', enteredCode.Length);
+        if (digitTexts == null)
+            return;
+
+        for (int index = 0; index < digitTexts.Length; index++)
+        {
+            bool filled = index < enteredCode.Length;
+            digitTexts[index].text = !filled ? "" : showDigits ? enteredCode[index].ToString() : "\u2022";
+            digitOutlines[index].effectColor = index == enteredCode.Length ? NextDigitOutlineColor : DigitOutlineColor;
+        }
     }
 
     private void SetStatus(string message)

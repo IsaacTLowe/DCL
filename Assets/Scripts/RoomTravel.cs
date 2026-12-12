@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Remembers things across scene loads while the player moves between rooms (Boiler Room and Garage):
 /// which SpawnPoint to arrive at in the next scene, and which one-off changes have already happened
-/// (like a vent cover that's been taken off), so going back to a room doesn't undo them.
+/// (a vent cover taken off, a lockbox opened, a puzzle solved), so going back to a room doesn't undo them.
 /// Cleared when Play mode or the game starts, and when the main menu loads (GameController).
 /// </summary>
 public static class RoomTravel
@@ -68,4 +68,13 @@ public static class RoomTravel
     }
 
     public static bool IsRemembered(string key) => !string.IsNullOrEmpty(key) && remembered.Contains(key);
+
+    /// <summary>A key unique to this component in its scene, for puzzles that remember being solved.</summary>
+    public static string KeyFor(Component component, string state = "solved")
+    {
+        string path = component.name;
+        for (Transform parent = component.transform.parent; parent != null; parent = parent.parent)
+            path = parent.name + "/" + path;
+        return $"{component.gameObject.scene.name}/{path}/{component.GetType().Name}/{state}";
+    }
 }
