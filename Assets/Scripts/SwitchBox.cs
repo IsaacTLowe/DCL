@@ -73,6 +73,24 @@ public class SwitchBox : MonoBehaviour
         SetPower(false);
     }
 
+    // Opened / switched on during an earlier visit to this room. The garage door restores itself.
+    private void Start()
+    {
+        if (door != null && RoomTravel.IsRemembered(RoomTravel.KeyFor(this, "open")))
+        {
+            IsOpen = true;
+            door.transform.localRotation *= Quaternion.Euler(0f, doorOpenAngle, 0f);
+            if (lever != null)
+                lever.Interactable = true;
+        }
+        if (lever != null && RoomTravel.IsRemembered(RoomTravel.KeyFor(this, "on")))
+        {
+            IsSwitchedOn = true;
+            lever.Interactable = false;
+            lever.transform.localRotation = Quaternion.Euler(leverOnAngle, 0f, 0f);
+        }
+    }
+
     private void SetPower(bool on)
     {
         HasPower = on;
@@ -89,6 +107,7 @@ public class SwitchBox : MonoBehaviour
         if (IsOpen)
             return;
         IsOpen = true;
+        RoomTravel.Remember(RoomTravel.KeyFor(this, "open"));
 
         ItemInspector.PlaySound(doorSound, 1f);
         Quaternion closed = door.transform.localRotation;
@@ -122,6 +141,7 @@ public class SwitchBox : MonoBehaviour
 
         leverBusy = true;
         IsSwitchedOn = true;
+        RoomTravel.Remember(RoomTravel.KeyFor(this, "on"));
         lever.Interactable = false;
         ItemInspector.PlaySound(leverSound, 1f);
         float from = leverOffAngle, to = leverOnAngle;

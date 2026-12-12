@@ -108,6 +108,17 @@ public class KeyPuzzle : MonoBehaviour
     private void Start()
     {
         // Each PuzzleKey has recorded its solved pose in Awake, so it's safe to move them now.
+        if (RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
+        {
+            for (int i = 0; i < keys.Count; i++)
+            {
+                Vector3 solved = keys[i].SolvedPosition;
+                keys[i].Place(new Vector2(solved.x, solved.z), 0, (i + 1) * stackStep);
+            }
+            Solve(restoring: true);
+            return;
+        }
+
         // Random quarter turns, but never the solved turn relative to each other.
         int firstTurns = Random.Range(0, 4);
         for (int i = 0; i < keys.Count; i++)
@@ -297,9 +308,10 @@ public class KeyPuzzle : MonoBehaviour
         }
     }
 
-    private void Solve()
+    private void Solve(bool restoring = false)
     {
         IsSolved = true;
+        RoomTravel.Remember(RoomTravel.KeyFor(this));
         foreach (PuzzleKey key in keys)
             key.Lock();
         if (glow != null)
@@ -313,9 +325,11 @@ public class KeyPuzzle : MonoBehaviour
         }
         if (hintText != null)
             hintText.text = solvedHint;
+        onSolved?.Invoke();
+        if (restoring)
+            return;
         if (solveSound != null)
             audioSource.PlayOneShot(solveSound, solveVolume);
-        onSolved?.Invoke();
         Debug.Log($"Key puzzle solved: {code}", this);
     }
 

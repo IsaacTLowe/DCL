@@ -66,11 +66,30 @@ public class GarageDoor : MonoBehaviour
             Debug.LogWarning("GarageDoor: no SwitchBox in the scene, so nothing will open the door.", this);
     }
 
+    // Opened on an earlier visit: start fully open, without the motor.
+    private void Start()
+    {
+        if (rows == null || rows.Length == 0 || !RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
+            return;
+        foreach (Renderer r in hideWhenOpening)
+            if (r != null)
+                r.enabled = false;
+        Pose(OpenTravel);
+        foreach (Collider c in disableWhenOpen)
+            if (c != null)
+                c.enabled = false;
+        IsOpen = true;
+    }
+
+    // Travel until the bottom edge has come all the way round the curve: then the whole door lies flat.
+    private float OpenTravel => trackTop + Mathf.PI * curveRadius * 0.5f - rowBottoms[0];
+
     /// <summary>Starts opening the door (once). Hooked to the switch box; can also be called directly.</summary>
     public void Open()
     {
         if (IsOpening || IsOpen || rows == null || rows.Length == 0)
             return;
+        RoomTravel.Remember(RoomTravel.KeyFor(this));
         StartCoroutine(OpenRoutine());
     }
 
@@ -101,8 +120,7 @@ public class GarageDoor : MonoBehaviour
             motor.Play();
         }
 
-        // Travel until the bottom edge has come all the way round the curve: then the whole door lies flat.
-        float travel = trackTop + Mathf.PI * curveRadius * 0.5f - rowBottoms[0];
+        float travel = OpenTravel;
         float t = 0f;
         while (t < openTime)
         {

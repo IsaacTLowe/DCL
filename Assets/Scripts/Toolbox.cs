@@ -5,7 +5,7 @@ using UnityEngine.Events;
 /// Red toolbox puzzle. Goes on the toolbox root, next to its InspectableItem.
 /// In the inspect view: click each latch (an InspectPart) to flip it open. When all latches are
 /// open the lid swings up and the tool inside becomes clickable. Clicking the tool puts it in
-/// PlayerInventory and removes it from the box.
+/// PlayerInventory, puts it in the player's hand (HoldableItem) and removes it from the box.
 /// Built by Vigil > Set Up Toolbox and Vent.
 /// </summary>
 public class Toolbox : MonoBehaviour
@@ -31,6 +31,9 @@ public class Toolbox : MonoBehaviour
     [SerializeField] private InspectPart tool;
     [SerializeField] private string toolItemId = "screwdriver";
     [SerializeField] private string toolDisplayName = "Screwdriver";
+    [Tooltip("Where the tool sits in the player's hand once taken, relative to the camera.")]
+    [SerializeField] private Vector3 toolHoldPosition = new Vector3(0.22f, -0.2f, 0.4f);
+    [SerializeField] private Vector3 toolHoldRotation = new Vector3(0f, -100f, 0f);
 
     [Header("Events")]
     public UnityEvent onOpened;
@@ -52,9 +55,32 @@ public class Toolbox : MonoBehaviour
 
         if (tool != null)
         {
+            // Taken on an earlier visit to this scene and still carried.
+            if (PlayerInventory.Has(toolItemId))
+                tool.gameObject.SetActive(false);
             tool.Interactable = false;
             tool.onUsed.AddListener(TakeTool);
         }
+    }
+
+    // Opened on an earlier visit to this room: latches and lid start open.
+    private void Start()
+    {
+        if (!RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
+            return;
+        foreach (InspectPart latch in latches)
+        {
+            if (latch == null)
+                continue;
+            latch.Interactable = false;
+            latch.transform.localRotation *= Quaternion.Euler(latchOpenAngle, 0f, 0f);
+        }
+        if (lidHinge != null)
+            lidHinge.localRotation *= Quaternion.Euler(lidOpenAngle, 0f, 0f);
+        IsOpen = true;
+        latchesOpen = CountLatches();
+        if (tool != null && tool.gameObject.activeSelf)
+            tool.Interactable = true;
     }
 
     private void OpenLatch(Transform hinge)
@@ -77,6 +103,7 @@ public class Toolbox : MonoBehaviour
         if (IsOpen)
             return;
         IsOpen = true;
+        RoomTravel.Remember(RoomTravel.KeyFor(this));
 
         if (lidHinge == null)
         {
@@ -102,7 +129,13 @@ public class Toolbox : MonoBehaviour
 
     private void TakeTool()
     {
-        PlayerInventory.Add(toolItemId, toolDisplayName);
+        if (!PlayerInventory.Has(toolItemId))
+        {
+            GameObject held = Instantiate(tool.gameObject, tool.transform.position, tool.transform.rotation);
+            held.name = toolDisplayName;
+            Destroy(held.GetComponent<InspectPart>());
+            held.AddComponent<HoldableItem>().Hold(toolItemId, toolDisplayName, toolHoldPosition, toolHoldRotation);
+        }
         ItemInspector.SetActiveMirrored(tool.transform, false);
         onToolTaken?.Invoke();
     }

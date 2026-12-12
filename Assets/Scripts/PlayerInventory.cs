@@ -4,9 +4,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// The items the player is carrying, by id ("screwdriver"). Shown in the Tab inventory bar.
-/// Resets when the room restarts (same scene reloaded, e.g. out of time) or the main menu loads,
-/// and carries over into a different scene (e.g. Demo -> Vent).
+/// The items the player is carrying, by id ("screwdriver"), and which one is selected (1-6 / scroll).
+/// Shown in the inventory bar. Carries over between scenes; resets when the main menu loads (new run).
 /// </summary>
 public static class PlayerInventory
 {
@@ -23,10 +22,12 @@ public static class PlayerInventory
     }
 
     private static readonly List<Item> items = new List<Item>();
-    private static string lastSceneName;
+    private static int selectedIndex;
 
     public static event Action Changed;
     public static IReadOnlyList<Item> Items => items;
+    public static int SelectedIndex => selectedIndex;
+    public static string SelectedId => selectedIndex < items.Count ? items[selectedIndex].Id : null;
 
     public static bool Has(string id) => items.Exists(item => item.Id == id);
 
@@ -43,15 +44,27 @@ public static class PlayerInventory
     {
         if (items.RemoveAll(item => item.Id == id) == 0)
             return false;
+        selectedIndex = Mathf.Clamp(selectedIndex, 0, Mathf.Max(0, items.Count - 1));
         Changed?.Invoke();
         return true;
     }
+
+    public static void Select(int index)
+    {
+        if (index < 0 || index >= items.Count || index == selectedIndex)
+            return;
+        selectedIndex = index;
+        Changed?.Invoke();
+    }
+
+    public static void Select(string id) => Select(items.FindIndex(item => item.Id == id));
 
     public static void Clear()
     {
         if (items.Count == 0)
             return;
         items.Clear();
+        selectedIndex = 0;
         Changed?.Invoke();
     }
 
@@ -60,19 +73,15 @@ public static class PlayerInventory
     private static void ResetStatics()
     {
         items.Clear();
+        selectedIndex = 0;
         Changed = null;
-        lastSceneName = null;
         SceneManager.sceneLoaded -= OnSceneLoaded;
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (mode != LoadSceneMode.Single)
-            return;
-
-        if (scene.name == lastSceneName || scene.buildIndex == 0)
+        if (mode == LoadSceneMode.Single && scene.buildIndex == 0)
             Clear();
-        lastSceneName = scene.name;
     }
 }

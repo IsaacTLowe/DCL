@@ -42,6 +42,21 @@ public class BreakerPanel : MonoBehaviour
         mainSwitch.onUsed.AddListener(FlipMain);
     }
 
+    // Powered on an earlier visit to this room: show the right pattern and main on, and tell listeners.
+    private void Start()
+    {
+        if (!RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
+            return;
+        for (int i = 0; i < switches.Length; i++)
+        {
+            isOn[i] = correctOn[i];
+            SetAngle(switches[i].transform, isOn[i] ? onAngle : offAngle);
+        }
+        SetAngle(mainSwitch.transform, onAngle);
+        powered = true;
+        onPowered?.Invoke();
+    }
+
     private void Flip(int index)
     {
         if (busy || powered)
@@ -61,6 +76,7 @@ public class BreakerPanel : MonoBehaviour
             if (PatternCorrect())
             {
                 powered = true;
+                RoomTravel.Remember(RoomTravel.KeyFor(this));
                 ItemInspector.ShowMessage("The lights hum on. Power is back.");
                 onPowered?.Invoke();
             }

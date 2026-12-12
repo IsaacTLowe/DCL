@@ -52,6 +52,16 @@ public class CodePadlock : MonoBehaviour
         }
     }
 
+    // Opened on an earlier visit to this room: already gone.
+    private void Start()
+    {
+        if (!RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
+            return;
+        IsUnlocked = true;
+        gameObject.SetActive(false);
+        onUnlocked?.Invoke();
+    }
+
     private void Roll(int index)
     {
         if (IsUnlocked || turning[index])
@@ -88,6 +98,7 @@ public class CodePadlock : MonoBehaviour
         if (IsUnlocked)
             return;
         IsUnlocked = true;
+        RoomTravel.Remember(RoomTravel.KeyFor(this));
 
         foreach (InspectPart wheel in wheels)
             wheel.Interactable = false;
