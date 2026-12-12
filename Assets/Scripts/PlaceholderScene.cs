@@ -5,8 +5,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Stand-in for a level that isn't built yet (used by the Vent scene).
-/// Shows a title and a message, unlocks the cursor, and Enter or Esc goes back to returnScene.
+/// Simple text screen: shows a title and a message, unlocks the cursor, and Enter or Esc goes back to returnScene.
+/// With Show Run Result on (the Final Score scene), the title is win or lose and the message is the time left.
 /// </summary>
 public class PlaceholderScene : MonoBehaviour
 {
@@ -14,11 +14,17 @@ public class PlaceholderScene : MonoBehaviour
     [SerializeField, TextArea(2, 5)] private string message =
         "You squeeze through the opening and crawl into the dark...\n<size=70%>(Placeholder: the vent level goes here.)</size>";
     [SerializeField] private string returnScene = "MainMenu";
+    [SerializeField] private bool showRunResult;
 
     private void Start()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        if (showRunResult)
+        {
+            title = GameController.LastRunWon ? "<color=#FFCC4D>YOU WIN</color>" : "<color=#E6261A>YOU LOSE</color>";
+            message = $"Time left: {GameController.FormatTime(GameController.LastRunTimeLeft)}";
+        }
         BuildUi();
     }
 

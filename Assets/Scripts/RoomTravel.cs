@@ -5,7 +5,7 @@ using UnityEngine;
 /// Remembers things across scene loads while the player moves between rooms (Boiler Room and Garage):
 /// which SpawnPoint to arrive at in the next scene, and which one-off changes have already happened
 /// (like a vent cover that's been taken off), so going back to a room doesn't undo them.
-/// Cleared when Play mode or the game starts, and when the run restarts (GameController, out of time).
+/// Cleared when Play mode or the game starts, and when the main menu loads (GameController).
 /// </summary>
 public static class RoomTravel
 {
