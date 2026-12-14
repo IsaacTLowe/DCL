@@ -81,6 +81,15 @@ public static class VigilFitHitboxes
                 if (holder.GetComponent<Renderer>() != null)
                     continue;   // the box and its mesh are the same object, so they already move together
 
+                // Something inside it has its own hitbox (e.g. the key hanging on the lamp). Growing this box around
+                // the whole thing would cover that item and stop it being clicked, so leave this one alone.
+                bool nested = false;
+                foreach (Collider inner in holder.GetComponentsInChildren<Collider>(true))
+                    if (inner.transform != holder && !inner.isTrigger)
+                        nested = true;
+                if (nested)
+                    continue;
+
                 List<Renderer> renderers = new List<Renderer>();
                 foreach (Renderer r in holder.GetComponentsInChildren<Renderer>(true))
                     if (r.transform != holder && r.enabled && !(r is ParticleSystemRenderer))
