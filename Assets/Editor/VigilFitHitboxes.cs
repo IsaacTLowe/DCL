@@ -22,7 +22,7 @@ public static class VigilFitHitboxes
 
     static VigilFitHitboxes()
     {
-        string flag = "Vigil.FitHitboxes.v1." + Application.dataPath.GetHashCode();
+        string flag = "Vigil.FitHitboxes.v2." + Application.dataPath.GetHashCode();
         if (EditorPrefs.GetBool(flag, false))
             return;
         EditorApplication.delayCall += () =>
