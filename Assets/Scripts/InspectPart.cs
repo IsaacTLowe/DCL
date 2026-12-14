@@ -29,6 +29,13 @@ public class InspectPart : MonoBehaviour
 
     public bool Used { get; private set; }
 
+    // Used on an earlier visit to this room: stay used.
+    private void Awake()
+    {
+        if (singleUse && RoomTravel.IsRemembered(RoomTravel.KeyFor(this, "used")))
+            Used = true;
+    }
+
     public bool Interactable
     {
         get => interactable && !(singleUse && Used);
@@ -52,6 +59,8 @@ public class InspectPart : MonoBehaviour
         }
 
         Used = true;
+        if (singleUse)
+            RoomTravel.Remember(RoomTravel.KeyFor(this, "used"));
         message = useMessage;
         onUsed?.Invoke();
         return true;

@@ -47,6 +47,16 @@ public class InspectableItem : MonoBehaviour
     private PlayerController playerController;
     private bool hiddenByInspector;
 
+    // Collected on an earlier visit to this room: stay gone.
+    private void Awake()
+    {
+        if (collectOnInspect && RoomTravel.IsRemembered(RoomTravel.KeyFor(this, "collected")))
+        {
+            IsCollected = true;
+            gameObject.SetActive(false);
+        }
+    }
+
     private void Update()
     {
         if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
@@ -133,7 +143,10 @@ public class InspectableItem : MonoBehaviour
     internal void NotifyClosed()
     {
         if (collectOnInspect)
+        {
             IsCollected = true;
+            RoomTravel.Remember(RoomTravel.KeyFor(this, "collected"));
+        }
         else if (hiddenByInspector)
             gameObject.SetActive(true);
 
