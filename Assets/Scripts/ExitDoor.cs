@@ -74,6 +74,17 @@ public class ExitDoor : MonoBehaviour
         OpenAwayFrom(cam != null ? cam.transform.position : transform.position + transform.forward);
     }
 
+    /// <summary>Shows the door already standing open (no swing, no win), e.g. when the player comes back to this room.</summary>
+    public void ShowOpen(Vector3 viewer)
+    {
+        IsLocked = false;
+        IsOpen = true;
+        if (motion != null)
+            StopCoroutine(motion);
+        motion = null;
+        SetAngle(SwingSign(viewer) * openAngle);
+    }
+
     private void Update()
     {
         if (IsOpen || motion != null)
