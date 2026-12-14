@@ -45865,8 +45865,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   cameraTransform: {fileID: 536634276}
-  walkSpeed: 5
-  sprintSpeed: 8
+  walkSpeed: 2.2
+  sprintSpeed: 3.55
   jumpHeight: 1.2
   gravity: -9.81
   mouseSensitivity: 0.1

@@ -20,7 +20,7 @@ public class GameController : MonoBehaviour
     private const float RunSeconds = 25f * 60f;
     private const string FirstRoom = "BoilerRoom";
     private const string FinalScoreScene = "FinalScore";
-    private static readonly string[] NoClockScenes = { "MainMenu", "EndingScene1", "FinalScore", "Credits" };
+    private static readonly string[] NoClockScenes = { "MainMenu", "EndingScene1", "EndingScene2", "EndingScene3", "FinalScore", "Credits" };
 
     // Time left in the current run, carried across scene loads. Negative = the next clock starts a new run.
     private static float runRemaining = -1f;

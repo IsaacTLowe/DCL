@@ -43,7 +43,7 @@ public class GarageExitTrigger : MonoBehaviour
         if (clock != null)
             clock.Stop();
         onLeft?.Invoke();
-        ScreenFader.FadeAndLoad(sceneToLoad, fadeDuration);
+        ScreenFader.FadeAndLoad(SecretEnding.Pick(sceneToLoad), fadeDuration);   // EndingScene3 if the front door is open too
     }
 
 #if UNITY_EDITOR

@@ -22,7 +22,7 @@ public static class VigilFitHitboxes
 
     static VigilFitHitboxes()
     {
-        string flag = "Vigil.FitHitboxes.v1." + Application.dataPath.GetHashCode();
+        string flag = "Vigil.FitHitboxes.v2." + Application.dataPath.GetHashCode();
         if (EditorPrefs.GetBool(flag, false))
             return;
         EditorApplication.delayCall += () =>
@@ -80,6 +80,15 @@ public static class VigilFitHitboxes
                 Transform holder = box.transform;
                 if (holder.GetComponent<Renderer>() != null)
                     continue;   // the box and its mesh are the same object, so they already move together
+
+                // Something inside it has its own hitbox (e.g. the key hanging on the lamp). Growing this box around
+                // the whole thing would cover that item and stop it being clicked, so leave this one alone.
+                bool nested = false;
+                foreach (Collider inner in holder.GetComponentsInChildren<Collider>(true))
+                    if (inner.transform != holder && !inner.isTrigger)
+                        nested = true;
+                if (nested)
+                    continue;
 
                 List<Renderer> renderers = new List<Renderer>();
                 foreach (Renderer r in holder.GetComponentsInChildren<Renderer>(true))

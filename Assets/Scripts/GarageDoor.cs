@@ -71,6 +71,7 @@ public class GarageDoor : MonoBehaviour
     {
         if (rows == null || rows.Length == 0 || !RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
             return;
+        RoomTravel.Remember(SecretEnding.GarageDoorOpen);
         foreach (Renderer r in hideWhenOpening)
             if (r != null)
                 r.enabled = false;
@@ -90,6 +91,7 @@ public class GarageDoor : MonoBehaviour
         if (IsOpening || IsOpen || rows == null || rows.Length == 0)
             return;
         RoomTravel.Remember(RoomTravel.KeyFor(this));
+        RoomTravel.Remember(SecretEnding.GarageDoorOpen);
         StartCoroutine(OpenRoutine());
     }
 
