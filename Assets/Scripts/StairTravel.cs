@@ -25,6 +25,10 @@ public class StairTravel : MonoBehaviour
     [SerializeField] private Vector3 roomSide;
     [SerializeField] private string rememberKey = "BoilerRoom.StairDoorOpen";
 
+    [Header("Ending")]
+    [Tooltip("Stop the run clock and record the run as won (GameController.Stop) before fading out. For the way out of the house.")]
+    [SerializeField] private bool stopClock;
+
     public UnityEvent onUsed;
 
     private Transform player;
@@ -38,10 +42,17 @@ public class StairTravel : MonoBehaviour
 
         if (door != null && RoomTravel.IsRemembered(rememberKey))
             door.ShowOpen(roomSide);
+        // The way out of the house: if the front door was opened earlier, it's still standing open on coming back.
+        if (stopClock && door != null && RoomTravel.IsRemembered(SecretEnding.FrontDoorOpen))
+            door.ShowOpen(roomSide);
     }
 
     private void Update()
     {
+        // The front door: remember it's been opened, for the secret ending (SecretEnding).
+        if (stopClock && door != null && door.IsOpen)
+            RoomTravel.Remember(SecretEnding.FrontDoorOpen);
+
         if (leaving || player == null)
             return;
         if (door != null && !door.IsOpen)
@@ -50,10 +61,17 @@ public class StairTravel : MonoBehaviour
             return;
 
         leaving = true;
+        if (stopClock)
+        {
+            GameController game = FindAnyObjectByType<GameController>();
+            if (game != null)
+                game.Stop();
+        }
         RoomTravel.Remember(rememberKey);
         onUsed?.Invoke();
         RoomTravel.SetArrival(arriveAt);
-        ScreenFader.FadeAndLoad(sceneToLoad, fadeDuration);
+        // Out of the house with the garage door open too: the secret ending instead.
+        ScreenFader.FadeAndLoad(stopClock ? SecretEnding.Pick(sceneToLoad) : sceneToLoad, fadeDuration);
     }
 
 #if UNITY_EDITOR

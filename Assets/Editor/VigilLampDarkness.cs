@@ -87,14 +87,16 @@ public static class VigilLampDarkness
             Object.DestroyImmediate(t.gameObject);
 
         // Measure the shade from the lamp model's own meshes (not the key, socket or bulb), in the lamp's space.
+        Transform model = lamp.Cast<Transform>().FirstOrDefault(c => c.name.StartsWith("Lamp"));
+        if (model == null)
+        {
+            report = "couldn't find the lamp model (a child named \"Lamp ...\").";
+            return false;
+        }
         var verts = new List<Vector3>();
-        foreach (MeshFilter mf in lamp.GetComponentsInChildren<MeshFilter>(true))
+        foreach (MeshFilter mf in model.GetComponentsInChildren<MeshFilter>(true))
         {
             if (mf.sharedMesh == null || mf.GetComponent<Renderer>() == null)
-                continue;
-            if (key != null && mf.transform.IsChildOf(key))
-                continue;
-            if (mf.transform.parent != lamp && !mf.transform.IsChildOf(lamp.Cast<Transform>().FirstOrDefault(c => c.name.StartsWith("Lamp")) ?? lamp))
                 continue;
             Matrix4x4 m = lamp.worldToLocalMatrix * mf.transform.localToWorldMatrix;
             foreach (Vector3 v in mf.sharedMesh.vertices)
