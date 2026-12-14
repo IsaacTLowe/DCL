@@ -51,7 +51,7 @@ public class RevealLight : MonoBehaviour
 
         // IsShown is already false while the inspector, letter puzzle or a keypad is open,
         // so F can't toggle the lamp behind those UIs.
-        if (shown && Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        if (shown && !PauseMenu.IsPaused && Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
             Toggle();
 
         bool on = shown && IsSwitchedOn;

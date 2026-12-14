@@ -114,7 +114,7 @@ public class LockboxKeypadController : MonoBehaviour
             return;
 
         // Another keypad, the inspector or the letter puzzle already owns the mouse.
-        if (Active != null || ItemInspector.IsOpen || LetterPuzzle.IsFocused)
+        if (Active != null || ItemInspector.IsOpen || LetterPuzzle.IsFocused || PauseMenu.IsPaused)
             return;
 
         if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)

@@ -47,7 +47,8 @@ public class CodePadlock : MonoBehaviour
         for (int i = 0; i < wheels.Length; i++)
         {
             int index = i;
-            SetWheel(wheels[i].transform, 0f);
+            digits[i] = RoomTravel.RecallNumber(DigitKey(i));
+            SetWheel(wheels[i].transform, digits[i] * 36f);
             wheels[i].onUsed.AddListener(() => Roll(index));
         }
     }
@@ -70,6 +71,7 @@ public class CodePadlock : MonoBehaviour
         turning[index] = true;
         float from = digits[index] * 36f;
         digits[index] = (digits[index] + 1) % 10;
+        RoomTravel.RememberNumber(DigitKey(index), digits[index]);
         float to = from + 36f;   // always rolls forward, 9 -> 0 included
 
         ItemInspector.PlaySound(tickSound, tickVolume);
@@ -82,6 +84,8 @@ public class CodePadlock : MonoBehaviour
                     Unlock();
             });
     }
+
+    private string DigitKey(int index) => RoomTravel.KeyFor(wheels[index], "digit");
 
     private bool Matches()
     {

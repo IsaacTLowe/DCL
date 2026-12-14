@@ -9,6 +9,7 @@ public class KeyDoor : MonoBehaviour
     {
         if (!PlayerInventory.Has(keyItemId))
             return;
+        PlayerInventory.Remove(keyItemId);
         door.Unlock();
         Invoke(nameof(OpenDoor), 0.5f);
     }

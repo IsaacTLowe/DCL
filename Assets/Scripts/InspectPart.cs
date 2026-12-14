@@ -20,6 +20,8 @@ public class InspectPart : MonoBehaviour
     [Tooltip("PlayerInventory id needed to use this, e.g. \"screwdriver\". Empty = no item needed.")]
     [SerializeField] private string requiredItemId = "";
     [SerializeField, TextArea(1, 3)] private string missingItemMessage = "";
+    [Tooltip("Takes the required item out of the inventory when used (batteries, a bulb), instead of keeping it (a tool).")]
+    [SerializeField] private bool consumeItem = false;
 
     [Header("Feedback")]
     [Tooltip("Shown in the inspect view when this is used. Optional.")]
@@ -33,6 +35,12 @@ public class InspectPart : MonoBehaviour
     {
         get => interactable && !(singleUse && Used);
         set => interactable = value;
+    }
+
+    // Used on an earlier visit to this room. Awake, so puzzle scripts can read Used in their Start.
+    private void Awake()
+    {
+        Used = singleUse && RoomTravel.IsRemembered(RoomTravel.KeyFor(this));
     }
 
     /// <summary>
@@ -52,6 +60,10 @@ public class InspectPart : MonoBehaviour
         }
 
         Used = true;
+        if (singleUse)
+            RoomTravel.Remember(RoomTravel.KeyFor(this));
+        if (consumeItem)
+            PlayerInventory.Remove(requiredItemId);
         message = useMessage;
         onUsed?.Invoke();
         return true;

@@ -12,6 +12,8 @@ public static class RoomTravel
     private static string arrivalPoint;
     private static string onwardScene, onwardArrival;
     private static readonly HashSet<string> remembered = new HashSet<string>();
+    private static readonly Dictionary<string, int> numbers = new Dictionary<string, int>();
+    private static readonly Dictionary<string, Pose> poses = new Dictionary<string, Pose>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void Reset()
@@ -19,6 +21,8 @@ public static class RoomTravel
         arrivalPoint = null;
         onwardScene = onwardArrival = null;
         remembered.Clear();
+        numbers.Clear();
+        poses.Clear();
     }
 
     /// <summary>Call just before loading the next scene: the SpawnPoint with this id will place the player.</summary>
@@ -68,6 +72,22 @@ public static class RoomTravel
     }
 
     public static bool IsRemembered(string key) => !string.IsNullOrEmpty(key) && remembered.Contains(key);
+
+    public static void RememberNumber(string key, int value) => numbers[key] = value;
+
+    public static int RecallNumber(string key) => numbers.TryGetValue(key, out int value) ? value : 0;
+
+    public static void RememberPose(Transform target) =>
+        poses[KeyFor(target, "pose")] = new Pose(target.localPosition, target.localRotation);
+
+    /// <summary>Puts target back where RememberPose last saw it. False if it was never saved.</summary>
+    public static bool RecallPose(Transform target)
+    {
+        if (!poses.TryGetValue(KeyFor(target, "pose"), out Pose pose))
+            return false;
+        target.SetLocalPositionAndRotation(pose.position, pose.rotation);
+        return true;
+    }
 
     /// <summary>A key unique to this component in its scene, for puzzles that remember being solved.</summary>
     public static string KeyFor(Component component, string state = "solved")

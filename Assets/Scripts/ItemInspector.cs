@@ -916,7 +916,7 @@ public class ItemInspector : MonoBehaviour
         rect.offsetMax = Vector2.zero;
     }
 
-    private static void EnsureEventSystem()
+    public static void EnsureEventSystem()
     {
         EventSystem eventSystem = FindAnyObjectByType<EventSystem>();
         if (eventSystem == null)
