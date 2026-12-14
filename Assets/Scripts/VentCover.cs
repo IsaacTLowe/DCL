@@ -73,8 +73,20 @@ public class VentCover : MonoBehaviour
             opening.Interactable = false;
             opening.onUsed.AddListener(Enter);
         }
+    }
 
-        if (CountScrews() == 0 || RoomTravel.IsRemembered(rememberKey))
+    // Start, so each screw has read whether it was taken out on an earlier visit (InspectPart.Awake).
+    private void Start()
+    {
+        foreach (InspectPart screw in screws)
+        {
+            if (screw == null || !screw.Used)
+                continue;
+            screw.gameObject.SetActive(false);
+            screwsOut++;
+        }
+
+        if (screwsOut >= CountScrews() || RoomTravel.IsRemembered(rememberKey))
             StartOpen();
     }
 

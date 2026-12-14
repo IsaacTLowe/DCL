@@ -63,22 +63,23 @@ public class Toolbox : MonoBehaviour
         }
     }
 
-    // Opened on an earlier visit to this room: latches and lid start open.
+    // Back in this room: latches opened on an earlier visit start open, and so does the lid if it was opened.
     private void Start()
     {
-        if (!RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
-            return;
+        bool opened = RoomTravel.IsRemembered(RoomTravel.KeyFor(this));
         foreach (InspectPart latch in latches)
         {
-            if (latch == null)
+            if (latch == null || !(opened || latch.Used))
                 continue;
             latch.Interactable = false;
             latch.transform.localRotation *= Quaternion.Euler(latchOpenAngle, 0f, 0f);
+            latchesOpen++;
         }
+        if (!opened)
+            return;
         if (lidHinge != null)
             lidHinge.localRotation *= Quaternion.Euler(lidOpenAngle, 0f, 0f);
         IsOpen = true;
-        latchesOpen = CountLatches();
         if (tool != null && tool.gameObject.activeSelf)
             tool.Interactable = true;
     }

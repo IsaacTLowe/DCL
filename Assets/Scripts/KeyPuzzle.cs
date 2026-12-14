@@ -126,6 +126,7 @@ public class KeyPuzzle : MonoBehaviour
             int turns = i == 0 ? firstTurns : firstTurns + Random.Range(1, 4);
             Vector2 start = i < startPositions.Length ? startPositions[i] : Vector2.zero;
             keys[i].Place(start, turns, (i + 1) * stackStep);
+            RoomTravel.RecallPose(keys[i].transform);   // moved on an earlier visit
         }
     }
 
@@ -305,6 +306,7 @@ public class KeyPuzzle : MonoBehaviour
             Vector3 p = order[i].transform.localPosition;
             p.y = (i + 1) * stackStep;
             order[i].transform.localPosition = p;
+            RoomTravel.RememberPose(order[i].transform);
         }
     }
 

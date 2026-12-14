@@ -1473,7 +1473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectPart
   interactable: 0
-  singleUse: 1
+  singleUse: 0
   requiredItemId: 
   missingItemMessage: 
   useMessage: 
@@ -1830,7 +1830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectPart
   interactable: 1
-  singleUse: 1
+  singleUse: 0
   requiredItemId: 
   missingItemMessage: 
   useMessage: 

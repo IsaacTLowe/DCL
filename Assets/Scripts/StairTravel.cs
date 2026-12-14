@@ -49,9 +49,9 @@ public class StairTravel : MonoBehaviour
 
     private void Update()
     {
-        // The front door: remember it's been opened, for the secret ending (SecretEnding).
-        if (stopClock && door != null && door.IsOpen)
-            RoomTravel.Remember(SecretEnding.FrontDoorOpen);
+        // Remember the door's been opened, so it's still open on coming back (the front door: for the secret ending too).
+        if (door != null && door.IsOpen)
+            RoomTravel.Remember(stopClock ? SecretEnding.FrontDoorOpen : rememberKey);
 
         if (leaving || player == null)
             return;

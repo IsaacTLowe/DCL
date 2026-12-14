@@ -42,16 +42,17 @@ public class BreakerPanel : MonoBehaviour
         mainSwitch.onUsed.AddListener(FlipMain);
     }
 
-    // Powered on an earlier visit to this room: show the right pattern and main on, and tell listeners.
+    // Back in this room: switches sit as they were left. If it was powered, show the right pattern and main on, and tell listeners.
     private void Start()
     {
-        if (!RoomTravel.IsRemembered(RoomTravel.KeyFor(this)))
-            return;
+        bool wasPowered = RoomTravel.IsRemembered(RoomTravel.KeyFor(this));
         for (int i = 0; i < switches.Length; i++)
         {
-            isOn[i] = correctOn[i];
+            isOn[i] = wasPowered ? correctOn[i] : RoomTravel.RecallNumber(SwitchKey(i)) == 1;
             SetAngle(switches[i].transform, isOn[i] ? onAngle : offAngle);
         }
+        if (!wasPowered)
+            return;
         SetAngle(mainSwitch.transform, onAngle);
         powered = true;
         onPowered?.Invoke();
@@ -62,6 +63,7 @@ public class BreakerPanel : MonoBehaviour
         if (busy || powered)
             return;
         isOn[index] = !isOn[index];
+        RoomTravel.RememberNumber(SwitchKey(index), isOn[index] ? 1 : 0);
         float from = isOn[index] ? offAngle : onAngle;
         float to = isOn[index] ? onAngle : offAngle;
         Turn(switches[index].transform, from, to, null);
@@ -87,6 +89,8 @@ public class BreakerPanel : MonoBehaviour
             }
         });
     }
+
+    private string SwitchKey(int index) => RoomTravel.KeyFor(switches[index], "on");
 
     private bool PatternCorrect()
     {

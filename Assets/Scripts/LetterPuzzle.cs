@@ -106,7 +106,12 @@ public class LetterPuzzle : MonoBehaviour
             return;
         }
         for (int i = 0; i < pieces.Count; i++)
+        {
             pieces[i].Scatter(scatterRange, playArea, (i + 1) * stackStep);
+            // Moved on an earlier visit: back where it was left, and back in its spot if it was placed.
+            if (RoomTravel.RecallPose(pieces[i].transform) && pieces[i].TryPlace())
+                placedCount++;
+        }
     }
 
     private void Update()
@@ -225,7 +230,10 @@ public class LetterPuzzle : MonoBehaviour
 
     private void TryPlace(TornPiece piece)
     {
-        if (!piece.TryPlace())
+        bool placed = piece.TryPlace();
+        foreach (TornPiece each in pieces)   // Restack just moved the rest of the pile too
+            RoomTravel.RememberPose(each.transform);
+        if (!placed)
             return;
 
         placedCount++;
