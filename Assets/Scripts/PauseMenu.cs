@@ -1,13 +1,11 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 /// <summary>
-/// Esc while exploring pauses the game behind a gray overlay with Resume and Quit (back to the main menu).
-/// Esc or Resume carries on. Runtime-created and kept across scenes, like InventoryUI.
+/// Esc or P while exploring pauses the game behind a gray overlay with Resume, Controls and Quit (back to the main menu).
+/// Esc, P or Resume carries on. P is there because Esc also leaves fullscreen in the browser. Runtime-created and kept across scenes, like InventoryUI.
 /// </summary>
 public class PauseMenu : MonoBehaviour
 {
@@ -20,6 +18,7 @@ public class PauseMenu : MonoBehaviour
     private GameObject canvasObject;
     private GameObject resumeButton;
     private GameObject quitPrompt;
+    private ControlsPanel controls;
     private PlayerController player;
     private float timeScaleBefore = 1f;
     // Esc also closes the inspect view, inventory, keypad and puzzles; only pause if none of them was open last frame.
@@ -53,15 +52,22 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
-        bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-        if (IsPaused)
+        Keyboard keyboard = Keyboard.current;
+        bool pressed = keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.pKey.wasPressedThisFrame);
+        if (!pressed)
+            return;
+        if (!IsPaused)
         {
-            if (escape)
-                Resume();
+            if (couldPauseLastFrame)
+                Pause();
         }
-        else if (escape && couldPauseLastFrame)
+        else if (controls.IsOpen)
         {
-            Pause();
+            controls.Hide();
+        }
+        else
+        {
+            Resume();
         }
     }
 
@@ -118,6 +124,7 @@ public class PauseMenu : MonoBehaviour
         AudioListener.pause = false;
         canvasObject.SetActive(false);
         quitPrompt.SetActive(false);
+        controls.Hide();
     }
 
     private void BuildIfNeeded()
@@ -125,75 +132,17 @@ public class PauseMenu : MonoBehaviour
         if (canvasObject != null)
             return;
 
-        canvasObject = new GameObject("PauseCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-        canvasObject.transform.SetParent(transform, false);
+        // Above the inventory (350), inspect view (500) and intro (900), under the scene fader (1000).
+        canvasObject = MenuUI.CreateOverlay(transform, "PauseCanvas", 950);
+        controls = gameObject.AddComponent<ControlsPanel>();
 
-        Canvas canvas = canvasObject.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 950;   // above the inventory (350), inspect view (500) and intro (900), under the scene fader (1000)
-
-        CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
-
-        GameObject dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
-        dim.transform.SetParent(canvasObject.transform, false);
-        RectTransform dimRect = (RectTransform)dim.transform;
-        dimRect.anchorMin = Vector2.zero;
-        dimRect.anchorMax = Vector2.one;
-        dimRect.offsetMin = dimRect.offsetMax = Vector2.zero;
-        dim.GetComponent<Image>().color = new Color(0.12f, 0.12f, 0.12f, 0.65f);
-
-        resumeButton = CreateButton("Resume", 50f, Resume);
-        GameObject quitButton = CreateButton("Quit", -50f, Quit);
+        resumeButton = MenuUI.CreateButton(canvasObject.transform, "Resume", 100f, Resume);
+        MenuUI.CreateButton(canvasObject.transform, "Controls", 0f, controls.Show);
+        MenuUI.CreateButton(canvasObject.transform, "Quit", -100f, Quit);
 
         // Under the Quit button, shown after the first click.
-        quitPrompt = CreateLabel(canvasObject.transform, "Are you sure?", 30f).gameObject;
-        RectTransform promptRect = (RectTransform)quitPrompt.transform;
-        promptRect.anchorMin = promptRect.anchorMax = new Vector2(0.5f, 0.5f);
-        promptRect.anchoredPosition = ((RectTransform)quitButton.transform).anchoredPosition + new Vector2(0f, -70f);
-        promptRect.sizeDelta = new Vector2(400f, 50f);
+        quitPrompt = MenuUI.CreateLabel(canvasObject.transform, "Are you sure?\n<size=75%>(click Quit again to confirm)</size>", 30f).gameObject;
+        MenuUI.Place((RectTransform)quitPrompt.transform, -185f, new Vector2(500f, 90f));
         quitPrompt.SetActive(false);
-    }
-
-    private GameObject CreateButton(string label, float y, UnityEngine.Events.UnityAction onClick)
-    {
-        GameObject buttonObject = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
-        buttonObject.transform.SetParent(canvasObject.transform, false);
-        RectTransform rect = (RectTransform)buttonObject.transform;
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = new Vector2(0f, y);
-        rect.sizeDelta = new Vector2(320f, 76f);
-
-        Image background = buttonObject.GetComponent<Image>();
-        Button button = buttonObject.GetComponent<Button>();
-        button.targetGraphic = background;
-        ColorBlock colors = button.colors;
-        colors.normalColor = new Color(0f, 0f, 0f, 0.6f);
-        colors.highlightedColor = colors.selectedColor = new Color(0.3f, 0.3f, 0.3f, 0.85f);
-        colors.pressedColor = new Color(0.45f, 0.45f, 0.45f, 0.95f);
-        button.colors = colors;
-        button.onClick.AddListener(onClick);
-
-        CreateLabel(rect, label, 38f);
-        return buttonObject;
-    }
-
-    private static TextMeshProUGUI CreateLabel(Transform parent, string value, float size)
-    {
-        GameObject textObject = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
-        textObject.transform.SetParent(parent, false);
-        RectTransform textRect = (RectTransform)textObject.transform;
-        textRect.anchorMin = Vector2.zero;
-        textRect.anchorMax = Vector2.one;
-        textRect.offsetMin = textRect.offsetMax = Vector2.zero;
-        TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
-        text.text = value;
-        text.fontSize = size;
-        text.alignment = TextAlignmentOptions.Center;
-        text.color = Color.white;
-        text.raycastTarget = false;
-        return text;
     }
 }

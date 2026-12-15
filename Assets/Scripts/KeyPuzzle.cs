@@ -196,6 +196,8 @@ public class KeyPuzzle : MonoBehaviour
         bool left = mouse.leftButton.wasPressedThisFrame;
         if (!left && turn == 0)
             return;
+        if (left && ItemInspector.PointerOverButton())   // the X
+            return;
 
         PuzzleKey key = KeyUnderPointer(mouse);
         if (key == null)
@@ -525,6 +527,8 @@ public class KeyPuzzle : MonoBehaviour
 
     private void ShowHint(bool show)
     {
+        if (show)
+            ItemInspector.EnsureEventSystem();
         if (show && hintCanvas == null)
             BuildHint();
         if (hintCanvas == null)
@@ -537,7 +541,7 @@ public class KeyPuzzle : MonoBehaviour
     /// <summary>A thin bar along the bottom of the screen, same as LetterPuzzle's.</summary>
     private void BuildHint()
     {
-        hintCanvas = new GameObject("KeyPuzzleHint", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        hintCanvas = new GameObject("KeyPuzzleHint", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         hintCanvas.transform.SetParent(transform, false);
 
         Canvas canvas = hintCanvas.GetComponent<Canvas>();
@@ -574,6 +578,7 @@ public class KeyPuzzle : MonoBehaviour
         text.raycastTarget = false;
         hintText = text;
 
+        ItemInspector.CreateCloseButton((RectTransform)hintCanvas.transform, Close);
         hintCanvas.SetActive(false);
     }
 

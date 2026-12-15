@@ -180,6 +180,8 @@ public class LetterPuzzle : MonoBehaviour
         bool left = mouse.leftButton.wasPressedThisFrame;
         if (!left && turn == 0)
             return;
+        if (left && ItemInspector.PointerOverButton())   // the X
+            return;
 
         TornPiece piece = PieceUnderPointer(mouse);
         if (piece == null)
@@ -458,6 +460,8 @@ public class LetterPuzzle : MonoBehaviour
 
     private void ShowHint(bool show)
     {
+        if (show)
+            ItemInspector.EnsureEventSystem();
         if (show && hintCanvas == null)
             BuildHint();
         if (hintCanvas == null)
@@ -470,7 +474,7 @@ public class LetterPuzzle : MonoBehaviour
     /// <summary>A thin bar along the bottom of the screen, built in code like ItemInspector's UI.</summary>
     private void BuildHint()
     {
-        hintCanvas = new GameObject("LetterPuzzleHint", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        hintCanvas = new GameObject("LetterPuzzleHint", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         hintCanvas.transform.SetParent(transform, false);
 
         Canvas canvas = hintCanvas.GetComponent<Canvas>();
@@ -507,6 +511,7 @@ public class LetterPuzzle : MonoBehaviour
         text.raycastTarget = false;
         hintText = text;
 
+        ItemInspector.CreateCloseButton((RectTransform)hintCanvas.transform, Close);
         hintCanvas.SetActive(false);
     }
 
