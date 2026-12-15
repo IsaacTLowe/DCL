@@ -382,7 +382,7 @@ public class ItemInspector : MonoBehaviour
         spinVelocity = Vector2.zero;
     }
 
-    private static bool PointerOverButton()
+    public static bool PointerOverButton()
     {
         // Only the X button is a raycast target, so this is true only over buttons.
         return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
@@ -840,11 +840,12 @@ public class ItemInspector : MonoBehaviour
         view = viewObject.GetComponent<RawImage>();
         view.raycastTarget = false;
 
-        BuildCloseButton(root);
+        CreateCloseButton(root, Close);
         canvasObject.SetActive(false);
     }
 
-    private void BuildCloseButton(RectTransform root)
+    /// <summary>The X in the top-right corner, so a view can be closed without Esc (Esc leaves fullscreen in the browser).</summary>
+    public static void CreateCloseButton(RectTransform root, UnityEngine.Events.UnityAction onClick)
     {
         GameObject buttonObject = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
         buttonObject.transform.SetParent(root, false);
@@ -865,7 +866,7 @@ public class ItemInspector : MonoBehaviour
         colors.pressedColor = new Color(1f, 1f, 1f, 0.35f);
         colors.selectedColor = colors.normalColor;
         button.colors = colors;
-        button.onClick.AddListener(Close);
+        button.onClick.AddListener(onClick);
 
         // Draw the X from two rotated bars, so it doesn't depend on the font.
         for (int i = 0; i < 2; i++)
